@@ -1,0 +1,322 @@
+/* Card ke components ki CSS (pichle card ke Astro <style> blocks). Sirf /[slug] par lagti hai. */
+
+/* ---------- Lifafa ---------- */
+.envelope {
+  width: min(86vw, 360px);
+  aspect-ratio: 3 / 2;
+  perspective: 1200px;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: #560e17;
+  box-shadow: 0 10px 24px rgb(20 0 4 / 0.45);
+}
+.env-letter {
+  position: absolute;
+  inset: 7%;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding-top: 6%;
+  background: var(--color-cream);
+  outline: 1px solid var(--color-gold);
+  outline-offset: -7px;
+}
+.env-front {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.env-flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 60%;
+  z-index: 3;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 2px 3px rgb(20 0 4 / 0.4));
+}
+.env-flap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.env-seal {
+  position: absolute;
+  left: 50%;
+  top: 59%;
+  z-index: 4;
+  width: 108px;
+  height: 108px;
+  margin: -54px 0 0 -54px;
+  display: grid;
+  place-items: center;
+  color: var(--color-maroon-deep);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+.env-seal > * {
+  grid-area: 1 / 1;
+}
+.env-seal svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 5px rgb(20 0 4 / 0.55));
+}
+.env-seal span {
+  position: relative;
+  font-size: 1.45rem;
+  line-height: 1;
+  /* Nastaliq neeche ki taraf bhaari hai, is liye thora upar */
+  padding-bottom: 0.35em;
+}
+/* Mohar ke peeche sunehri roshni, saans ki tarah */
+.env-seal::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 190%;
+  height: 190%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(234 214 166 / 0.5), transparent);
+  animation: glow 2.4s ease-in-out infinite;
+}
+.envelope:active .env-seal {
+  scale: 0.94;
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.06);
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: clamp(0.9rem, 2.6svh, 2.5rem);
+}
+.hero-top {
+  flex: 1 1 0;
+  min-height: 150px;
+  max-height: 400px;
+  margin-block: auto clamp(0.4rem, 1.6svh, 1.5rem);
+}
+.hero-arch {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 300 / 360;
+  margin-inline: auto;
+}
+/* Likhai ka size phone ki lambai aur chaurai, dono ke hisab se */
+.hero-ayah {
+  font-size: clamp(1.2rem, min(3.5svh, 6.5vw), 1.65rem);
+  line-height: 1.8;
+}
+.hero-tarjuma[lang] {
+  margin-top: clamp(0.2rem, 1svh, 0.9rem);
+  font-size: clamp(0.9rem, min(2.35svh, 4.4vw), 1.1rem);
+  line-height: 1.95;
+}
+.hero-source[lang] {
+  font-size: clamp(0.8rem, 2svh, 0.95rem);
+  line-height: 1.9;
+}
+.hero-down {
+  position: relative;
+  display: block;
+  align-self: center;
+  margin-bottom: auto;
+  padding: 0.5rem 1.5rem 0.8rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.hero-down svg {
+  width: 22px;
+  animation: down 1.8s ease-in-out infinite;
+}
+@keyframes down {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* ---------- Event ki mehrab ---------- */
+.mehrab {
+  position: relative;
+  max-width: 380px;
+  margin-inline: auto;
+}
+.mehrab + .mehrab {
+  margin-top: 3.5rem;
+}
+.mehrab-body {
+  position: relative;
+  display: flow-root;
+  margin-top: -1px;
+  padding: 0 1.75rem 2rem;
+  background: var(--color-cream);
+  border: 1.9px solid var(--color-gold);
+  border-top: 0;
+}
+.mehrab-body::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(2.67% - 1.5px) 7px;
+  border: 1px solid var(--color-gold);
+  border-top: 0;
+  pointer-events: none;
+}
+.mehrab-body > * {
+  position: relative;
+}
+.mehrab h2 {
+  margin-top: -3.4rem;
+}
+
+/* ---------- Countdown ki tiles ---------- */
+.tile {
+  position: relative;
+  aspect-ratio: 80 / 99;
+}
+.tile svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.tile .track {
+  fill: var(--color-maroon-deep);
+  stroke: rgb(197 160 90 / 0.35);
+  stroke-width: 1.2;
+}
+.tile .run {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1s linear;
+}
+/* Hindse mehrab ke andar hi rehte hain, upar neeche dhundla kar ghayab hote hain */
+.tile .digits {
+  position: absolute;
+  inset: 24% 0 4%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  direction: ltr; /* RTL page par "05" ulta "50" na ho */
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 8.6vw, 2.2rem);
+  line-height: 1;
+  -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+  mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+}
+.tile .digit {
+  display: grid;
+  width: 0.62em;
+  place-items: center;
+}
+.tile .digit b {
+  grid-area: 1 / 1;
+  font-weight: 400;
+  will-change: transform;
+}
+
+/* ---------- Calendar ---------- */
+.cal {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1rem 0;
+  border-block: 1px solid var(--color-gold);
+  text-align: start;
+  transition: transform 0.18s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.cal:active {
+  transform: scale(0.98);
+}
+.leaf {
+  display: grid;
+  width: 4.25rem;
+  border: 1px solid var(--color-maroon);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+  text-align: center;
+  color: var(--color-maroon);
+}
+.leaf span {
+  background: var(--color-maroon);
+  color: var(--color-cream);
+  font-size: 0.85rem;
+  line-height: 1.7rem;
+}
+.leaf b {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 2.9rem;
+}
+
+/* Neeche se aane wali sheet */
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90svh;
+  margin: auto auto 0;
+  padding: 1.5rem 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+  border: 0;
+  border-top: 3px solid var(--color-gold);
+  border-radius: 16px 16px 0 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  text-align: center;
+}
+.sheet::backdrop {
+  background: rgb(40 5 10 / 0.6);
+}
+.sheet[open] {
+  animation: sheet-up 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .env-seal,
+  .env-seal::before,
+  .hero-down svg,
+  .sheet[open] {
+    animation: none;
+  }
+}

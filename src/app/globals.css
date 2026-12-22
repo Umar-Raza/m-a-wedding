@@ -1,26 +1,121 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------- Theme: rang aur fonts (pichle card se, DD-10) ---------- */
+@theme {
+  --color-maroon: #651119;
+  --color-maroon-deep: #420b12;
+  --color-gold: #c5a05a;
+  --color-gold-light: #ead6a6;
+  --color-gold-dark: #7d5f25;
+  --color-cream: #fbf5e7;
+  --color-ink: #33211a;
 }
 
+/* Font variables next/font <html> par lagata hai (src/app/fonts.ts). Hindse har jagah Lora mein. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-arabic: var(--font-alqalam), 'Traditional Arabic', serif;
+  /* Urdu ke beech angrezi lafz (Google, Apple) Bodoni mein */
+  --font-urdu: var(--font-lora-num), var(--font-mehr), var(--font-bodoni), 'Jameel Noori Nastaleeq', serif;
+  --font-serif: var(--font-lora-num), var(--font-bodoni), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-maroon-deep);
+    color: var(--color-ink);
+    font-family: var(--font-urdu);
+    font-size: 1rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :lang(ar) {
+    font-family: var(--font-arabic);
+    direction: rtl;
+  }
+
+  :lang(en) {
+    font-family: var(--font-serif);
+    font-weight: 500; /* Bodoni ki bareek lakeerein phone par saaf dikhen */
+    direction: ltr;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Mughal takhti (cartouche) ki shakal ka button: dono siron par kangoora, andar sunehri lakeer */
+  .btn {
+    --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='56'%3E%3Cpath d='M26 1H94C94 9 99 14 106 16C107 22 112 26 119 28C112 30 107 34 106 40C99 42 94 47 94 55H26C26 47 21 42 14 40C13 34 8 30 1 28C8 26 13 22 14 16C21 14 26 9 26 1Z' fill='none' stroke='%23651119' stroke-width='1.2'/%3E%3Cpath d='M30 5.5H90C91 12 96 17 102 19C103 23.5 107 26.5 111.5 28C107 29.5 103 32.5 102 37C96 39 91 44 90 50.5H30C29 44 24 39 18 37C17 32.5 13 29.5 8.5 28C13 26.5 17 23.5 18 19C24 17 29 12 30 5.5Z' fill='none' stroke='%23c5a05a' stroke-width='.8'/%3E%3C/svg%3E");
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    height: 3.5rem;
+    padding: 0 1rem;
+    border: 0;
+    background: none;
+    color: var(--color-maroon);
+    font-size: 1.05rem;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.18s ease-out;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 0 solid transparent;
+    border-width: 0 32px;
+    border-image: var(--shape) 0 32 fill / 0 32px stretch;
+  }
+  .btn:active {
+    transform: scale(0.965);
+  }
+  .btn-solid {
+    --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='56'%3E%3Cpath d='M26 1H94C94 9 99 14 106 16C107 22 112 26 119 28C112 30 107 34 106 40C99 42 94 47 94 55H26C26 47 21 42 14 40C13 34 8 30 1 28C8 26 13 22 14 16C21 14 26 9 26 1Z' fill='%23651119' stroke='%23651119' stroke-width='1.2'/%3E%3Cpath d='M30 5.5H90C91 12 96 17 102 19C103 23.5 107 26.5 111.5 28C107 29.5 103 32.5 102 37C96 39 91 44 90 50.5H30C29 44 24 39 18 37C17 32.5 13 29.5 8.5 28C13 26.5 17 23.5 18 19C24 17 29 12 30 5.5Z' fill='none' stroke='%23c5a05a' stroke-width='.8'/%3E%3C/svg%3E");
+    color: var(--color-cream);
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* Urdu (Nastaliq) ko oonchi line-height chahiye, warna harf kat jaate hain.
+   Layer se bahar hai taake Tailwind ki leading-* classes ke baghair yahi lage. */
+[lang='ar'] {
+  word-spacing: 0.12em;
+}
+
+[lang='ur'] {
+  line-height: 2.1;
+  word-spacing: 0.14em;
+}
+
+/* JavaScript na ho to lifafa na dikhe, seedha card khule */
+html:not(.js) [data-envelope],
+html.skip-env [data-envelope] {
+  display: none !important;
+}
+
+/* Lifafa khulne se pehle page scroll na ho */
+html.locked,
+html.locked body {
+  overflow: hidden;
 }
