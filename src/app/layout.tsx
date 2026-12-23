@@ -22,7 +22,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     // Card ka lifafa <html> par "js" / "locked" class lagata hai, is liye suppressHydrationWarning
     <html lang="ur" dir="rtl" className={fontVariables} suppressHydrationWarning>
-      <body>{children}</body>
+      {/* Browser extensions (jaise ColorZilla ka `cz-shortcut-listen`) body par attribute lagati hain: us ka hydration warning band. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

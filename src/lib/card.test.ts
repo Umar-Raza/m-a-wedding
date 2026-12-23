@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { wedding, type WeddingEvent } from '@/config/wedding';
 import { eventEnd, eventStart, formatTimeUr } from './time';
-import { guestEvents, guestGrooms, type Guest } from './guests';
+import { guestEvents, guestGrooms, toGuest, type Guest } from './guests';
 
 const at = (hhmm: string) => new Date(`2027-02-20T${hhmm}:00+05:00`);
 
@@ -32,5 +32,13 @@ describe('guest', () => {
 
   it('dulhe config ki tarteeb mein', () => {
     expect(guestGrooms(guest).map((g) => g.en)).toEqual(['Mazhar', 'Azhan']);
+  });
+});
+
+describe('toGuest', () => {
+  it('DB ki anjaan keys chhod deta hai', () => {
+    const g = toGuest({ name: 'x', slug: 'x-123', familyCount: 2, grooms: ['azhan', 'zzz'], eventKeys: ['old', 'walima'] });
+    expect(g.grooms).toEqual(['azhan']);
+    expect(g.eventKeys).toEqual(['walima']);
   });
 });

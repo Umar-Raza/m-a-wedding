@@ -25,6 +25,8 @@ Naya faisla neeche aakhri number ke baad jor dein. Purana faisla badle to us ka 
 | DD-13 | Do dulhe (Mazhar, Azhan), saanjhe events, mehmaan ek ya dono ka | Manzoor (client) |
 | DD-14 | Card Urdu mein, hindse angrezi (Lora) | Manzoor (client: "filhal") |
 | DD-15 | `partialPrefetching` band | Manzoor |
+| DD-16 | Local database PGlite, production Neon | Manzoor |
+| DD-17 | Admin angrezi/Roman Urdu mein, shadcn ka CSS sirf admin body par | Manzoor |
 
 ---
 
@@ -39,7 +41,7 @@ Naya faisla neeche aakhri number ke baad jor dein. Purana faisla badle to us ka 
 
 **Natija / qeemat:**
 - Astro components React mein badalne honge (Phase 1).
-- shadcn ka "default" look card mein **nahi** aana chahiye. Mehmaan ko royal card dikhe, dashboard nahi.
+- shadcn ka "default" look card mein **nahi** aana chahiye. Mehmaan ko royal card dikhe, dashboard nahi. Phase 2 mein ye kaise kiya: DD-17.
 
 ## DD-02: Database: Neon Postgres free plan + Drizzle
 
@@ -121,6 +123,8 @@ Naya faisla neeche aakhri number ke baad jor dein. Purana faisla badle to us ka 
 - Password lamba ho (kam se kam 16 huroof). Ghalat koshish par thori der (delay).
 - Sirf middleware par bharosa nahi: Server Actions alag se bhi chal sakte hain, is liye check dono jagah.
 
+**Phase 2 mein bana:** `src/proxy.ts` (pehla pehra), `src/lib/session.ts` (jose, HS256, 30 din), `src/lib/auth.ts` (`requireAdmin`, password ka sha256 + `timingSafeEqual`, ghalat par 1 second deri). Cookie `ma_admin`, `httpOnly`, `sameSite=lax`, sirf `/admin` raste par. `requireAdmin()` har Server Action **aur** `src/db/queries.ts` ki har admin query mein. Playwright se check kiya: bina cookie action dobara bheja to koi mehmaan nahi bana.
+
 ## DD-07: Card server par banta hai, cache ke saath
 
 **Faisla:** `/[slug]` Server Component hai jo DB se mehmaan laata hai. Nateeja cache hota hai (tag: `guest:<slug>`). Admin edit/delete par `revalidateTag` se cache saaf.
@@ -133,10 +137,11 @@ Naya faisla neeche aakhri number ke baad jor dein. Purana faisla badle to us ka 
 **Natija / qeemat:** cache ke tag ka khayal rakhna hai. Edit ke baad agar purana naam nazar aaye to sab se pehle `revalidateTag` check karein.
 
 **Next 16 (Cache Components) ke qaide, Phase 1 mein seekhe:**
-- `generateStaticParams` ko **kam se kam ek** slug dena zaroori hai, khaali array par build fail. Phase 2 mein DB se ek asli slug, ya DB khaali ho to ek fake slug jo `notFound()` de.
+- `generateStaticParams` ko **kam se kam ek** slug dena zaroori hai, khaali array par build fail. Phase 2 mein: hamesha `__placeholder__`, jo `isGuestSlug` par hi 404 ho jata hai. Is tarah **build ko DB ki zaroorat nahi**, aur har asli card pehli visit par bana kar cache hota hai.
 - `params` page ke upar hi `await` hote hain (Suspense ke andar nahi). Is se har naye slug ka pehla render poora hota hai aur phir cache (ISR) hota hai.
 - Server par "abhi ka waqt" (`Date.now()`, `new Date()`) render mein mana hai. Countdown ka event browser mein chuna jata hai, `.ics` ka DTSTAMP pakka hai.
-- Data `src/lib/guests.ts` se aata hai. Phase 2 mein sirf isi file mein `'use cache'` + `cacheTag('guest:<slug>')` lagega.
+- Phase 2 mein: `src/db/queries.ts` ka `getGuest` (`'use cache'`, `cacheTag('guest:<slug>')`, `cacheLife('max')`). Ghalat shakal ke link (`/sw.js`, `/wp-admin`) `isGuestSlug` par ruk jate hain, DB tak nahi jate. Card ko sirf naam, slug, afraad, dulhe aur events milte hain; phone aur note kabhi nahi (DD-09).
+- Admin save/delete par `updateTag` (Next 16 mein Server Action ke liye; `revalidateTag` ka purana ek-argument wala tareeqa deprecated hai). Naye mehmaan par bhi, kyunke us link ka "nahi mila" pehle cache ho sakta hai.
 
 ## DD-08: Har mehmaan ka apna WhatsApp preview, English mein
 
@@ -228,3 +233,30 @@ Naya faisla neeche aakhri number ke baad jor dein. Purana faisla badle to us ka 
 **Wajah:** on hone par ghalat slug par pehle khaali shell **200** status ke saath jata tha, aur 404 baad mein stream hota tha (plan §9.3 fail). Is app mein pages ke beech navigation hai hi nahi: mehmaan sirf apna ek link kholta hai, is liye prefetch ka faida nahi.
 
 **Natija / qeemat:** naye slug ki pehli visit poore render ka intezar karti hai (Phase 2 mein Neon cold start samet). Phir wo page cache se aata hai.
+
+## DD-16: Local database PGlite, production Neon
+
+**Faisla:** `DATABASE_URL` ho to Neon (HTTP driver). Na ho to, sirf local par, **PGlite**: Postgres jo WebAssembly mein project ke `.pglite/` folder mein chalta hai. Dono par ek hi Drizzle code. Vercel par `DATABASE_URL` na ho to saaf error, PGlite nahi.
+
+**Wajah:**
+- Neon account aur Vercel ka faisla (DD-03) abhi baaqi hai. Is ke baghair bhi admin aur card poore chal kar test ho gaye.
+- Local mein kiya kaam production DB ko nahi chhoota.
+- Migrations (`drizzle/`) ek hi hain: PGlite par app khud lagati hai, Neon par `npm run db:migrate`.
+
+**Natija / qeemat:**
+- PGlite ek waqt mein ek hi process mein khulta hai. Do server (misal `npm run dev` aur `next start`) ek saath na chalayein, aur server chalte hue `.pglite` delete na karein (OPERATIONS §1).
+- `@electric-sql/pglite` sirf devDependency hai aur `serverExternalPackages` mein, taake bundle mein na aaye.
+- Local mehmaan sirf is computer par hain; Neon jorne par wahan dobara banane honge (ya Phase 3 ka CSV).
+
+## DD-17: Admin angrezi/Roman Urdu mein, shadcn ka CSS sirf admin body par
+
+**Faisla:**
+- Admin ki labels angrezi aur Roman Urdu mein ("Naya mehmaan", "Copy link"), `dir="ltr"`. Mehmaan ka naam ka khana `dir="rtl"`.
+- shadcn (base-nova, Base UI) ke rang `body:has(> .admin)` par, `:root` par nahi. Card ke `:lang(en)` ko `[lang='en']` kiya, warna admin ka har lafz Bodoni mein aata.
+- `dark:` variant sirf `.dark` class se, jo kahin nahi lagti: phone ka dark mode admin ko aadha kaala nahi karta. Sonner se `next-themes` hata diya.
+- Admin mein system font (Geist nahi), taake dialog (jo body mein portal se khulta hai) mein bhi wahi font aaye aur kuch download na ho.
+- Form `<form action>` (Server Action) se: JS load hone se pehle bhi chalta hai. Ghalti par server likhi hui values wapas bhejta hai aur form unhi se dobara banta hai, warna React 19 form khaali kar deta.
+
+**Wajah:** client zyada tar phone se, Roman Urdu mein kaam karta hai. Card par shadcn ka koi asar nahi hona chahiye (DD-01): card ke screenshots Phase 1 jaise hi hain.
+
+**Natija / qeemat:** `shadcn add` naya component laye aur wo `:root` ya `.dark` ke variables maange to globals.css ke admin hisse mein jorne honge. `shadcn init` dobara na chalayein, wo globals.css aur root layout badal deta hai.

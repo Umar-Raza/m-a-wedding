@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getGuest, getSampleSlugs, guestEvents, guestGrooms } from '@/lib/guests';
+import { getGuest } from '@/db/queries';
+import { guestEvents, guestGrooms } from '@/lib/guests';
 import { InlineScript } from '@/components/card/InlineScript';
 import { CardMotion } from '@/components/card/CardMotion';
 import { Envelope } from '@/components/card/Envelope';
@@ -11,9 +12,13 @@ import { SaveDate } from '@/components/card/SaveDate';
 import { Footer } from '@/components/card/Footer';
 import '@/components/card/card.css';
 
-// Cache Components mein kam se kam ek slug dena zaroori hai. Baaqi pehli dafa khulne par bante hain.
-export async function generateStaticParams() {
-  return (await getSampleSlugs()).map((slug) => ({ slug }));
+/**
+ * Cache Components mein kam se kam ek slug dena zaroori hai (DD-07). Build par DB nahi chahiye, is liye
+ * ek nakli slug jo isGuestSlug par hi 404 ho jata hai. Har asli mehmaan ka card pehli dafa khulne par
+ * banta hai aur phir cache hota hai.
+ */
+export function generateStaticParams() {
+  return [{ slug: '__placeholder__' }];
 }
 
 export async function generateMetadata({ params }: PageProps<'/[slug]'>): Promise<Metadata> {

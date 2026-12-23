@@ -1,7 +1,7 @@
-import { wedding, type EventKey, type GroomKey, type WeddingEvent } from '@/config/wedding';
+import { eventKeys, groomKeys, wedding, type EventKey, type GroomKey, type WeddingEvent } from '@/config/wedding';
 import { eventStart } from './time';
 
-/** Ek mehmaan. Phase 2 mein ye Drizzle ki `guests` table se aayega (plan.md §4). */
+/** Card ko mehmaan ka itna hi pata hota hai. DB se src/db/queries.ts `getGuest` laata hai. */
 export interface Guest {
   /** Card par aise hi likha jayega, misal "جناب احمد رضا صاحب" */
   name: string;
@@ -13,22 +13,15 @@ export interface Guest {
   eventKeys: EventKey[];
 }
 
-/**
- * PHASE 1: fake mehmaan, sirf card check karne ke liye (plan.md §9 ke teen case).
- * Phase 2 mein ye file DB se padhegi, baaqi card waisa hi rahega.
- */
-const fakeGuests: Guest[] = [
-  { name: 'جناب احمد رضا صاحب', slug: 'ahmed-482', familyCount: 5, grooms: ['mazhar', 'azhan'], eventKeys: ['mehndi', 'baraat', 'walima'] },
-  { name: 'جناب بلال خان صاحب', slug: 'bilal-317', familyCount: 1, grooms: ['mazhar'], eventKeys: ['walima'] },
-  { name: 'محترمہ ثمینہ بیگم', slug: 'samina-905', familyCount: 8, grooms: ['azhan'], eventKeys: ['baraat', 'walima'] },
-];
-
-export async function getGuest(slug: string): Promise<Guest | null> {
-  return fakeGuests.find((g) => g.slug === slug) ?? null;
-}
-
-export async function getSampleSlugs(): Promise<string[]> {
-  return fakeGuests.map((g) => g.slug);
+/** DB ki row se card ka mehmaan. DB mein koi purani/ghalat key ho (misal event config se hata diya) to chhod di jati hai. */
+export function toGuest(row: { name: string; slug: string; familyCount: number; grooms: string[]; eventKeys: string[] }): Guest {
+  return {
+    name: row.name,
+    slug: row.slug,
+    familyCount: row.familyCount,
+    grooms: groomKeys.filter((k) => row.grooms.includes(k)),
+    eventKeys: eventKeys.filter((k) => row.eventKeys.includes(k)),
+  };
 }
 
 /** Mehmaan ke events, config ki tarteeb mein nahi balke tareekh ke hisab se */
@@ -40,5 +33,5 @@ export function guestEvents(guest: Guest): WeddingEvent[] {
 
 /** Mehmaan jis bhai (ya dono) ka hai, un ke naam config ki tarteeb mein */
 export function guestGrooms(guest: Guest) {
-  return (Object.keys(wedding.grooms) as GroomKey[]).filter((k) => guest.grooms.includes(k)).map((k) => wedding.grooms[k]);
+  return groomKeys.filter((k) => guest.grooms.includes(k)).map((k) => wedding.grooms[k]);
 }

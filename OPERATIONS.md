@@ -3,13 +3,13 @@
 Setup, deploy, mehmaan daalna, backup, aur kuch kharab ho to kya karna hai.
 Design ki wajahat ke liye [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md) dekhein.
 
-> **Status:** 2026-12-22 · Phase 0 aur 1 ho chuke: `dev`, `build`, `lint`, `test` asli hain aur chal rahe hain. Neon, Vercel, admin aur CSV wale hisse abhi **mansooba** hain (Phase 2/3).
+> **Status:** 2026-12-23 · Phase 0, 1 aur 2 ho chuke: card database se, admin panel (login, add/edit/delete, link copy, WhatsApp). Local par database PGlite hai. Neon, Vercel, CSV aur OG preview abhi **baaqi** hain (Phase 3).
 
 ## 1. Mahol (environments)
 
 | Mahol | Site | Admin | Database |
 |---|---|---|---|
-| Local | `http://localhost:3000` | `http://localhost:3000/admin` | Neon ki `dev` branch |
+| Local | `http://localhost:3000` | `http://localhost:3000/admin` | `DATABASE_URL` na ho to **PGlite** (`.pglite/` folder, sirf is computer par). Neon ki `dev` branch bhi jor sakte hain |
 | Production | `https://<project>.vercel.app` (ya client ka domain) | `<site>/admin` | Neon ki `main` branch |
 
 Local aur production ka DB alag rakhein (Neon branch), taake test mehmaan asli list mein na aayein.
@@ -18,44 +18,49 @@ Local aur production ka DB alag rakhein (Neon branch), taake test mehmaan asli l
 
 | Command | Kaam |
 |---|---|
-| `npm run dev` | Next.js dev server. Card: `/ahmed-482`, `/bilal-317`, `/samina-905`. `?open` = lifafa skip |
+| `npm run dev` | Next.js dev server. `/admin` se mehmaan banayein, phir us ka link kholein. `?open` = lifafa skip |
 | `npm run build` | Production build |
 | `npm run lint` | ESLint |
-| `npm test` | Unit tests (Vitest): Urdu waqt, mehmaan ke events. Phase 2 mein slug bhi |
-| `npx drizzle-kit push` | Schema DB par lagana |
-| `npx drizzle-kit studio` | DB ko browser mein dekhna/badalna |
+| `npm test` | Unit tests (Vitest): Urdu waqt, mehmaan ke events, slug, form ki jaanch, WhatsApp number |
+| `npm run db:generate` | `src/db/schema.ts` badalne ke baad nayi migration (`drizzle/` folder, commit karein) |
+| `npm run db:migrate` | Migrations Neon par lagana (`DATABASE_URL` chahiye). Local PGlite par app khud lagati hai |
+| `npm run db:studio` | Neon DB ko browser mein dekhna/badalna |
+
+**Local database (PGlite):** `.pglite/` folder mein, git mein nahi jata. Ek waqt mein **ek hi** server use khol sakta hai: `npm run dev` chalte hue `next start` ya doosra dev server na chalayein, aur server chalte hue `.pglite` delete na karein (database toot jata hai). Sab local mehmaan mitane hon to server band karein, `.pglite` delete karein, dobara chalayein.
 
 ## 2. Secrets aur config
 
-Local ke liye `.env.local` (git mein nahi jata). Production ke liye Vercel → Project → Settings → Environment Variables.
+Local ke liye `.env.local` (git mein nahi jata; is computer par random `ADMIN_PASSWORD` aur `SESSION_SECRET` ke saath ban chuka hai, password wahin se dekhein). Production ke liye Vercel → Project → Settings → Environment Variables.
 
 | Naam | Kya hai |
 |---|---|
 | `DATABASE_URL` | Neon connection string. Vercel Marketplace se jorne par khud lag jata hai |
 | `ADMIN_PASSWORD` | Admin login ka password, kam se kam 16 huroof (DD-06) |
-| `SESSION_SECRET` | Cookie sign karne ki chabi: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
-| `NEXT_PUBLIC_SITE_URL` | Asli site URL, misal `https://ma-wedding.vercel.app`. OG preview isi se banta hai (DD-08) |
+| `SESSION_SECRET` | Cookie sign karne ki chabi, kam se kam 32 huroof: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Badalne se sab log out |
+| `NEXT_PUBLIC_SITE_URL` | Asli site URL, misal `https://ma-wedding.vercel.app`. OG preview aur admin ke copy/WhatsApp link isi se bante hain (na ho to admin jis domain par khula hai wahi) |
 
 `DATABASE_URL`, `ADMIN_PASSWORD` aur `SESSION_SECRET` ke aage kabhi `NEXT_PUBLIC_` na lagayein (DD-09).
 
 ## 3. Pehli dafa setup
 
 1. ~~Folder ka naam `&` ke baghair karein (§6).~~ Ho gaya: `D:\MA wedding`.
-2. ~~`npx create-next-app@latest`~~ Ho gaya (Next 16.5). `npx shadcn@latest init` Phase 2 mein, admin ke saath.
+2. ~~`npx create-next-app@latest`~~ Ho gaya (Next 16.5). ~~shadcn init~~ Ho gaya (Phase 2, base-nova); us ka CSS sirf admin par (DD-01).
 3. ~~Packages~~ Ho gaya (`@types/node@22`, warna Vitest 5 se takrao): `npm i drizzle-orm @neondatabase/serverless jose gsap @gsap/react` aur `npm i -D drizzle-kit vitest`.
 4. ~~Fonts copy~~ Ho gaya: `D:\Mubashar wedding card\src\assets\fonts\*.woff2`, aur Bismillah tasveer `src\assets\bismillah.webp`.
 5. GitHub repo, phir Vercel par import (DD-03 ka faisla pehle kar lein: kis ka account).
 6. Vercel → Storage / Marketplace → Neon → project se jorein. `DATABASE_URL` khud aa jayega.
-7. Baaqi env vars (§2) daalein, `npx drizzle-kit push`.
+7. Baaqi env vars (§2) daalein. Apne computer par `.env.local` mein Neon ka `DATABASE_URL` daal kar `npm run db:migrate` (table ban jayegi).
 8. `/admin/login` par password se login karke ek test mehmaan banayein aur us ka link kholein.
 
 > **Dev server chalte hue packages install ya delete na karein.** Pichle project mein isi se dev server atak gaya tha (504, "Outdated Optimize Dep"). Pehle server band karein, phir install, phir dobara chalayein.
 
 ## 4. Roz ka kaam: mehmaan aur links
 
-**Ek mehmaan:** `/admin` → "Add guest" → naam, family count, events, phone (optional) → Save. List mein link copy ya WhatsApp button.
+**Ek mehmaan:** `/admin` → "Naya mehmaan" → naam (Urdu, card par aise hi), link ka naam (angrezi, misal `ahmed`; system `-482` jaise 3 hindse lagata hai), afraad, kis ka mehmaan (Mazhar / Azhan / dono), events, WhatsApp number (optional), note → "Mehmaan banayein". Usi waqt WhatsApp aur Copy link button aate hain; "Ek aur mehmaan" se agla.
 
-**Bahut se mehmaan (CSV):** `/admin/import` par file upload. Columns:
+List mein upar totals (mehmaan, afraad, har event ke afraad), search, aur har mehmaan ke WhatsApp, Copy link, edit aur delete.
+
+**Bahut se mehmaan (CSV, Phase 3, abhi nahi bana):** `/admin/import` par file upload. Columns:
 
 ```csv
 name,family_count,events,phone,note
@@ -66,7 +71,7 @@ Bilal Khan,2,walima,,
 - `events` mein keys `|` se alag hon, aur wahi hon jo `src/config/wedding.ts` mein hain.
 - Save se pehle preview mein ghalat rows laal dikhengi. Sab theek ho tabhi save karein.
 
-**Link bhejna:** WhatsApp button se pehle se likha message khulta hai. Bhejne se pehle ek dafa link khud khol kar dekh lein.
+**Link bhejna:** WhatsApp button se pehle se likha message khulta hai (`src/config/wedding.ts` → `share.message`). Number ho to seedha us ki chat, warna WhatsApp contact chunwata hai. Bhejne se pehle ek dafa link khud khol kar dekh lein.
 
 **Mehmaan ka naam ghalat ho gaya:** edit kar dein. Link wahi rahega (DD-04), card par naya naam foran aa jayega.
 
@@ -74,6 +79,7 @@ Bilal Khan,2,walima,,
 
 ## 5. Backup
 
+- **Abhi (Phase 2):** CSV export abhi nahi bana. Tab tak Neon dashboard ya `npm run db:studio` se.
 - **Har bara kaam (CSV import, bahut se edits) se pehle aur baad** `/admin/export` se CSV download karein.
 - Shadi se ek din pehle aur shadi ke baad ek aakhri export client ko bhi de dein.
 - Neon free plan mein purane waqt par wapas jaane ki suhulat mehdood hai. Is par bharosa na karein, CSV hi asal backup hai.
@@ -95,11 +101,12 @@ Wajah: npm ke `.cmd` shims `cmd.exe` se chalte hain, aur `cmd` `&` ko do command
 | Masla | Kya karein |
 |---|---|
 | Mehmaan kehta hai link nahi khul raha (404) | Admin mein us ka slug dekhein. Link poora copy hua tha? Mehmaan delete to nahi hua? |
-| Edit ke baad card par purana naam | Cache saaf nahi hua. Server Action mein `revalidateTag('guest:<slug>')` check karein (DD-07) |
+| Edit ke baad card par purana naam | Cache saaf nahi hua. `src/app/admin/actions.ts` mein `updateTag(guestTag(slug))` check karein (DD-07) |
 | Pehla card der se khulta hai | Neon 5 minute baad so jata hai (DD-02). Thori der normal hai. Bohat zyada ho to Neon dashboard mein compute ka status dekhein |
 | WhatsApp preview nahi aa raha | `NEXT_PUBLIC_SITE_URL` / `metadataBase` asli URL par hai? `<site>/<slug>/opengraph-image` browser mein khul rahi hai? |
 | WhatsApp purana preview dikha raha hai | WhatsApp preview cache karta hai. Naye chat mein link ke aakhir mein `?v=2` laga kar bhejein |
-| Admin login nahi ho raha | Vercel mein `ADMIN_PASSWORD` aur `SESSION_SECRET` lage hain? Env var badalne ke baad redeploy kiya? |
+| Admin login nahi ho raha | Login page par "set nahi" likha aaye to `ADMIN_PASSWORD` (16+) ya `SESSION_SECRET` (32+) chhota/ghaib hai. Vercel mein env var badalne ke baad redeploy kiya? |
+| Admin par "Kuch ghalat ho gaya" | Database tak nahi pahuncha. Vercel ke logs mein wahi code (digest) dhoondein. Local par: kahin do server ek `.pglite` to nahi khol rahe (§1)? |
 | DB mein naya mehmaan save nahi ho raha | Neon free plan ki hadd (1 GB, 100 CU-hours mahana) to poori nahi hui? Neon dashboard → Usage |
 | Dev server atak gaya (504) | Server band karein, `.next` folder delete karein, dobara `npm run dev` |
 

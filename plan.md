@@ -1,6 +1,6 @@
 # Project Plan: M&A Wedding (har mehmaan ka apna card)
 
-> **Status:** 2026-12-22 · Phase 0 aur 1 mukammal: card 3 fake mehmaanon ke saath chal raha hai (`/ahmed-482`, `/bilal-317`, `/samina-905`). Agla: Phase 2 (DB + admin).
+> **Status:** 2026-12-23 · Phase 0, 1 aur 2 mukammal: card database se aata hai, admin panel (`/admin`) se mehmaan banate, badalte, mitate aur WhatsApp par bhejte hain. Local par database PGlite (DD-02); Neon/Vercel abhi baaqi. Agla: Phase 3 (OG preview, CSV, asli phone).
 >
 > **Client ke faisle (2026-12-22):** do bhaiyon **Mazhar** aur **Azhan** ki shadi ("M & A"). Card par sirf dulhe ka naam. Saare events saanjhe. Har mehmaan Mazhar, Azhan ya dono ka (DD-13). Link `/ahmed-482` (DD-04). Card Urdu mein (DD-14).
 > **Related:** [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md) · [OPERATIONS.md](OPERATIONS.md)
@@ -93,7 +93,9 @@ Ek mehmaan ki row ~200 bytes hai. 1,000 mehmaan bhi 1 MB se kam hain, free plan 
 | `/[slug]` | Mehmaan | Us ka card. Slug na mile to shaistagi wala 404 |
 | `/[slug]/opengraph-image` | WhatsApp | Mehmaan ke naam wali preview tasveer |
 | `/admin/login` | Client / aap | Password |
-| `/admin` | Client / aap | Mehmaanon ki list, search, count, add/edit/delete, link copy, WhatsApp button |
+| `/admin` | Client / aap | Mehmaanon ki list, search, totals, delete, link copy, WhatsApp button |
+| `/admin/new` | Client / aap | Naya mehmaan; save ke baad usi waqt WhatsApp/copy |
+| `/admin/edit/[id]` | Client / aap | Mehmaan badalna (link nahi badalta) |
 | `/admin/import` | Client / aap | CSV upload, pehle preview, phir save |
 | `/admin/export` | Client / aap | CSV download (backup) |
 
@@ -130,7 +132,7 @@ Har section ka sirf ek CTA. Ek hi baat do teen tareeqon se nahi dikhani (DD-10).
 - [x] Client se sawalon ke jawab (Section 10): naam, URL, zubaan. Tareekh/venue abhi baaqi
 - [x] Folder ka naam `&` ke baghair: ab `D:\MA wedding` (OPERATIONS §6)
 - [x] `create-next-app` (Next 16.5, `cacheComponents`), Tailwind v4, Drizzle, `@neondatabase/serverless`, `jose`, GSAP, Vitest
-- [ ] shadcn init: Phase 2 mein, admin ke saath. Abhi karne se us ka base CSS card par bhi lag jata (DD-01)
+- [x] shadcn init: Phase 2 mein kiya, us ka CSS sirf admin par (DD-01)
 - [ ] Vercel project + Neon (Vercel Marketplace se), env vars: aap ke account se, DD-03 ka faisla pehle
 - [x] `src/config/wedding.ts` placeholders ke saath
 
@@ -142,15 +144,17 @@ Har section ka sirf ek CTA. Ek hi baat do teen tareeqon se nahi dikhani (DD-10).
 - [x] `/` aur 404 page, `noindex` + `robots.txt` (Phase 3 se pehle hi, DD-09)
 
 ### Phase 2: Database aur admin
-- [ ] Drizzle schema (`grooms` column samet), `drizzle-kit push`
-- [ ] `src/lib/guests.ts` ke `getGuest` / `getSampleSlugs` DB se, `'use cache'` + `cacheTag` (DD-07). Sirf ye file badlegi, card nahi
-- [ ] shadcn init, sirf `/admin` ke liye
-- [ ] Admin login, list, add/edit/delete, link copy, WhatsApp button
-- [ ] Slug: admin ka likha naam saaf karna + 3 random hindse, takrao par dobara + tests
+- [x] Drizzle schema (`grooms` column samet), pehli migration `drizzle/0000_init.sql`. Local par PGlite khud lagata hai, Neon par `npm run db:migrate`
+- [x] `getGuest` DB se (`src/db/queries.ts`), `'use cache'` + `cacheTag('guest:<slug>')` + `cacheLife('max')` (DD-07). Card ke components nahi badle; fake mehmaan hata diye
+- [x] shadcn init, sirf `/admin` ke liye
+- [x] Admin login (`proxy.ts` + har action/query mein `requireAdmin`), list + totals + search, add/edit/delete, link copy, WhatsApp button
+- [x] Slug: admin ka likha naam saaf karna + 3 random hindse, takrao par dobara (`onConflictDoNothing`) + tests
+- [x] Verification (§9) 2-5 local production build par: Playwright se 26 checks (login, ghalat password, bina login action, add/edit/delete, edit ke baad card par naya naam, delete ke baad 404, card mein phone nahi)
+- [ ] Neon + Vercel par deploy (aap ke/client ke account se, DD-03)
 
 ### Phase 3: Share aur polish
 - [ ] Har mehmaan ka OG image (DD-08), WhatsApp par asli test
-- [ ] CSV import/export
+- [ ] CSV import/export (tab tak backup: Neon dashboard / `npm run db:studio`)
 - [ ] Asli Android + iPhone par test
 
 ### Phase 4 (optional)

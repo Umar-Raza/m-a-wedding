@@ -1,6 +1,6 @@
 # M&A Wedding
 
-Mazhar aur Azhan (do bhai) ki shadi ka digital card, **har mehmaan ke liye alag**. Link mein mehmaan ka naam (`/ahmed-482`), card par us ki family ke afraad, kis bhai ka mehmaan hai, aur sirf wahi events jin mein use bulaya gaya hai. Card Urdu mein. Ek chhota admin panel bhi hoga (Phase 2) jahan client mehmaan daalta hai aur WhatsApp par link bhejta hai.
+Mazhar aur Azhan (do bhai) ki shadi ka digital card, **har mehmaan ke liye alag**. Link mein mehmaan ka naam (`/ahmed-482`), card par us ki family ke afraad, kis bhai ka mehmaan hai, aur sirf wahi events jin mein use bulaya gaya hai. Card Urdu mein. Ek chhota admin panel (`/admin`) bhi hai jahan client mehmaan daalta hai aur WhatsApp par link bhejta hai.
 
 Design `D:\Mubashar wedding card` wale card jaisa hai.
 
@@ -12,18 +12,20 @@ Design `D:\Mubashar wedding card` wale card jaisa hai.
 
 **Stack:** Next.js 16 (Cache Components) · Tailwind v4 · shadcn/ui (admin) · GSAP · Neon Postgres (free) · Drizzle · Vercel
 
-**Abhi kahan hain:** Phase 0 aur 1 ho chuke. Card 3 fake mehmaanon ke saath chalta hai:
+**Abhi kahan hain:** Phase 0, 1 aur 2 ho chuke. Mehmaan database mein hain, admin panel se bante hain. Neon ke baghair local par PGlite chalta hai (DD-16).
 
 ```sh
 npm run dev
-# http://localhost:3000/ahmed-482   (dono bhai, 3 events, 5 afraad)
-# http://localhost:3000/bilal-317   (Mazhar, sirf walima, 1 fard)
-# http://localhost:3000/samina-905  (Azhan, baraat + walima, 8 afraad)
+# http://localhost:3000/admin   password: .env.local ka ADMIN_PASSWORD
+# "Naya mehmaan" banayein, phir us ka link kholein (misal /ahmed-482)
 # Link ke aakhir mein ?open = lifafa skip
 ```
 
 | Kya badalna hai | Kahan |
 |---|---|
-| Tareekh, venue, dulhe ke naam, dawat ke alfaaz, phone | `src/config/wedding.ts` |
-| Fake mehmaan (Phase 2 mein DB) | `src/lib/guests.ts` |
+| Tareekh, venue, dulhe ke naam, dawat ke alfaaz, phone, WhatsApp ka paigham | `src/config/wedding.ts` |
 | Card ke hisse | `src/components/card/` |
+| Admin panel | `src/app/admin/` (shadcn components: `src/components/ui/`) |
+| Database: table, queries, connection | `src/db/` (schema badle to `npm run db:generate`) |
+| Login | `src/proxy.ts`, `src/lib/auth.ts`, `src/lib/session.ts` |
+| Link (slug) ke qaide | `src/lib/slug.ts` |

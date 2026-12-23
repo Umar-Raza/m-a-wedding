@@ -75,6 +75,14 @@ export const wedding = {
     phones: ['0300-0000000'],
   },
 
+  /**
+   * Admin ka WhatsApp button ye paigham bhejta hai. {name} = mehmaan ka naam, {link} = us ka card.
+   * PLACEHOLDER: client se pooch kar badlein.
+   */
+  share: {
+    message: 'السلام علیکم\n{name}\nآپ کے لیے دعوت نامہ:\n{link}',
+  },
+
   /** Card ke bilkul aakhir mein banane wale ka naam. Naam par click se is number ki WhatsApp chat khulti hai. */
   developer: {
     name: 'Muhammad Umar',

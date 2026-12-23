@@ -1,4 +1,10 @@
 @import 'tailwindcss';
+/* shadcn (sirf admin): animations aur data-open: jaise variants. Koi global selector nahi. */
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/* Admin hamesha light: .dark class kahin nahi lagti, is liye shadcn ke dark: styles kabhi nahi chalte (phone ka dark mode bhi nahi). */
+@custom-variant dark (&:is(.dark *));
 
 /* ---------- Theme: rang aur fonts (pichle card se, DD-10) ---------- */
 @theme {
@@ -38,7 +44,7 @@
     direction: rtl;
   }
 
-  :lang(en) {
+  [lang='en'] {
     font-family: var(--font-serif);
     font-weight: 500; /* Bodoni ki bareek lakeerein phone par saaf dikhen */
     direction: ltr;
@@ -118,4 +124,80 @@ html.skip-env [data-envelope] {
 html.locked,
 html.locked body {
   overflow: hidden;
+}
+
+/* ---------- Admin (shadcn/ui) ----------
+   Ye sab sirf us body par jis mein `.admin` ho (src/app/admin/layout.tsx), taake card par shadcn ka asar na ho (DD-01).
+   .admin ki jagah body is liye ke dialog (portal) body mein seedha khulta hai, .admin ke bahar. */
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  body:has(> .admin) {
+    /* Neutral shadcn, primary card wala maroon, ring sunehri */
+    --background: oklch(0.985 0.004 80);
+    --foreground: oklch(0.2 0.02 30);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.2 0.02 30);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.2 0.02 30);
+    --primary: #651119;
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.955 0.01 80);
+    --secondary-foreground: oklch(0.25 0.02 30);
+    --muted: oklch(0.955 0.01 80);
+    --muted-foreground: oklch(0.5 0.015 50);
+    --accent: oklch(0.94 0.02 80);
+    --accent-foreground: oklch(0.25 0.02 30);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.9 0.01 80);
+    --input: oklch(0.88 0.01 80);
+    --ring: #c5a05a;
+    --radius: 0.625rem;
+
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.5;
+    direction: ltr;
+  }
+  body:has(> .admin) *,
+  body:has(> .admin) ::before,
+  body:has(> .admin) ::after {
+    border-color: var(--border);
+    outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+  body:has(> .admin) :focus-visible {
+    outline-offset: 0;
+  }
+  body:has(> .admin) button:not(:disabled),
+  body:has(> .admin) [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 }
