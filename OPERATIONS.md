@@ -3,7 +3,7 @@
 Setup, deploy, mehmaan daalna, backup, aur kuch kharab ho to kya karna hai.
 Design ki wajahat ke liye [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md) dekhein.
 
-> **Status:** 2026-12-23 · Phase 0, 1 aur 2 ho chuke: card database se, admin panel (login, add/edit/delete, link copy, WhatsApp). Local par database PGlite hai. Neon, Vercel, CSV aur OG preview abhi **baaqi** hain (Phase 3).
+> **Status:** 2026-12-23 · Phase 0, 1 aur 2 ho chuke: card database se, admin panel (login, add/edit/delete, link copy, WhatsApp). Local par database PGlite hai. Neon project ban gaya aur table migrate ho chuki (Singapore). Vercel deploy, CSV aur OG preview abhi **baaqi** hain.
 
 ## 1. Mahol (environments)
 
@@ -48,8 +48,8 @@ Local ke liye `.env.local` (git mein nahi jata; is computer par random `ADMIN_PA
 3. ~~Packages~~ Ho gaya (`@types/node@22`, warna Vitest 5 se takrao): `npm i drizzle-orm @neondatabase/serverless jose gsap @gsap/react` aur `npm i -D drizzle-kit vitest`.
 4. ~~Fonts copy~~ Ho gaya: `D:\Mubashar wedding card\src\assets\fonts\*.woff2`, aur Bismillah tasveer `src\assets\bismillah.webp`.
 5. GitHub repo, phir Vercel par import (DD-03 ka faisla pehle kar lein: kis ka account).
-6. Vercel → Storage / Marketplace → Neon → project se jorein. `DATABASE_URL` khud aa jayega.
-7. Baaqi env vars (§2) daalein. Apne computer par `.env.local` mein Neon ka `DATABASE_URL` daal kar `npm run db:migrate` (table ban jayegi).
+6. ~~Neon project~~ Ho gaya (2026-12-23): seedha neon.com par bana (Marketplace se nahi), naam `ma-wedding`, region **Singapore (`aws-ap-southeast-1`)**, Postgres 18. `guests` table `main` branch par migrate ho chuki. Is liye Vercel mein `DATABASE_URL` **khud daalna** hoga (Neon → Connect se copy), aur Vercel → Settings → Functions → region **Singapore (`sin1`)** rakhein, warna har DB call door se jayegi.
+7. Baaqi env vars (§2) Vercel mein daalein. Schema badle to: `.env.local` mein Neon wali `DATABASE_URL` line (jo `#` ke saath padi hai) ka `#` hata kar `npm run db:migrate`, phir wapas `#` laga dein taake local PGlite par chale.
 8. `/admin/login` par password se login karke ek test mehmaan banayein aur us ka link kholein.
 
 > **Dev server chalte hue packages install ya delete na karein.** Pichle project mein isi se dev server atak gaya tha (504, "Outdated Optimize Dep"). Pehle server band karein, phir install, phir dobara chalayein.

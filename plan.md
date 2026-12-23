@@ -150,7 +150,8 @@ Har section ka sirf ek CTA. Ek hi baat do teen tareeqon se nahi dikhani (DD-10).
 - [x] Admin login (`proxy.ts` + har action/query mein `requireAdmin`), list + totals + search, add/edit/delete, link copy, WhatsApp button
 - [x] Slug: admin ka likha naam saaf karna + 3 random hindse, takrao par dobara (`onConflictDoNothing`) + tests
 - [x] Verification (§9) 2-5 local production build par: Playwright se 26 checks (login, ghalat password, bina login action, add/edit/delete, edit ke baad card par naya naam, delete ke baad 404, card mein phone nahi)
-- [ ] Neon + Vercel par deploy (aap ke/client ke account se, DD-03)
+- [x] Neon project (Singapore) + `guests` table migrate (2026-12-23)
+- [ ] Vercel par deploy (aap ke/client ke account se, DD-03), function region `sin1`
 
 ### Phase 3: Share aur polish
 - [ ] Har mehmaan ka OG image (DD-08), WhatsApp par asli test
@@ -159,7 +160,7 @@ Har section ka sirf ek CTA. Ek hi baat do teen tareeqon se nahi dikhani (DD-10).
 
 ### Phase 4 (optional)
 - [ ] `openedAt`: admin mein dikhe ke kis ne card khola
-- [ ] RSVP, agar client maange
+- ~~RSVP~~: nahi banana (faisla 2026-12-23)
 
 ## 9. Verification
 
@@ -186,5 +187,5 @@ Har section ka sirf ek CTA. Ek hi baat do teen tareeqon se nahi dikhani (DD-10).
 3. Pakistani tareeqa "شام 7 بجے" theek hai? (Abhi 4 se 8 baje "شام", 8 ke baad "رات".)
 4. Apna domain chahiye (misal `ma-wedding.com`, ~$10-15 saal)? Ya free `*.vercel.app` kaafi hai?
 5. Mehmaan list kaun daalega: client khud (admin panel) ya aap (CSV)?
-6. RSVP chahiye ya nahi?
+6. ~~RSVP~~: nahi chahiye (2026-12-23).
 7. Tareekh/deadline: shadi kab hai, aur card kab tak bhejna hai?
