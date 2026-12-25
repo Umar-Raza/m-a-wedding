@@ -9,13 +9,14 @@
 export const wedding = {
   /** Do bhaiyon ki shadi. Card par sirf dulhe ka naam, dulhan ka nahi (DD-13). */
   grooms: {
-    mazhar: { name: 'مظہر', en: 'Mazhar' },
-    // PLACEHOLDER: Urdu hijje client se confirm karein (اذہان / اذان)
-    azhan: { name: 'اذہان', en: 'Azhan' },
+    mazhar: { name: 'مظہر حسین', en: 'Mazhar' },
+    // Key `azhan` purani hai (naam pehle "Azhan" samjha gaya tha). DB mein mehmaanon ke saath yahi key save hai,
+    // is liye ise na badlein; sirf name/en badlein.
+    azhan: { name: 'اظہر حسین', en: 'Azhar' },
   },
 
-  /** Dawat dene wale (walidain). PLACEHOLDER */
-  host: 'میزبان کا نام',
+  /** Dawat dene wale (walidain) */
+  host: 'محمد نعیم اور اہلِ خانہ',
 
   /** Dawat ke alfaaz. {beta} ki jagah "بیٹے" ya "بیٹوں" khud lagta hai. */
   invite: {
@@ -26,61 +27,67 @@ export const wedding = {
   /** Card ke aakhir mein */
   closing: {
     label: 'منتظرِ نگاہ',
-    name: 'اہلِ خانہ', // PLACEHOLDER: misal "اہلِ خانہ محمد …"
+    name: 'محمد نعیم اور اہلِ خانہ',
   },
 
   /**
    * Saare events dono bhaiyon ke saanjhe hain. Har mehmaan ke paas sirf in ki keys hoti hain.
    * date: YYYY-MM-DD, time/endTime: 24 ghante, Pakistan time.
-   * PLACEHOLDER: tareekh, waqt, venue, address, map link.
+   * Tareekh aur venue client ne diye (2026-12-25).
+   * PLACEHOLDER: waqt (time/endTime) aur map link abhi baaqi; client baad mein dega.
    */
   events: [
     {
       key: 'mehndi',
       title: 'مہندی',
-      date: '2027-02-18',
-      time: '19:00',
-      endTime: '23:00',
+      date: '2027-01-31',
+      time: '19:00', // PLACEHOLDER
+      endTime: '23:00', // PLACEHOLDER
       meal: 'عشائیہ',
-      venue: 'مارکی کا نام',
-      address: 'پتہ یہاں آئے گا',
+      venue: 'رہائش گاہ',
+      address: 'بدر کالونی، گلی نمبر 3، نزد ثانی چوک',
       mapUrl: '',
     },
     {
       key: 'baraat',
       title: 'بارات',
-      date: '2027-02-20',
-      time: '14:00',
-      endTime: '17:00',
-      meal: 'ظہرانہ',
-      venue: 'مارکی کا نام',
-      address: 'پتہ یہاں آئے گا',
+      date: '2027-02-01',
+      time: '19:00', // PLACEHOLDER (baraat ke saath dinner hai, is liye shaam rakhi)
+      endTime: '23:00', // PLACEHOLDER
+      // Baraat ghar se rawana hogi (mehndi wala pata).
+      meal: 'عشائیہ',
+      venue: 'رہائش گاہ سے روانگی',
+      address: 'بدر کالونی، گلی نمبر 3، نزد ثانی چوک',
       mapUrl: '',
     },
     {
       key: 'walima',
       title: 'ولیمہ',
-      date: '2027-02-21',
-      time: '13:00',
-      endTime: '16:00',
+      date: '2027-02-02',
+      time: '13:00', // PLACEHOLDER
+      endTime: '16:00', // PLACEHOLDER
       meal: 'ظہرانہ',
-      venue: 'مارکی کا نام',
-      address: 'پتہ یہاں آئے گا',
+      venue: 'جنت فارم ہاؤس',
+      // Farm house ke card par: "Bari 79 Metro Pul Road Furniture Market Fsd."
+      address: 'بڑی اناسی، میٹرو پل روڈ، فرنیچر مارکیٹ، فیصل آباد',
       mapUrl: '',
     },
   ],
 
   contact: {
-    /** Call ke liye numbers. PLACEHOLDER */
-    phones: ['0300-0000000'],
+    /** Call ke liye numbers, card par isi tarteeb mein */
+    phones: [
+      { name: 'افضال حسین', number: '0305-7373004' },
+      { name: 'اظہر حسین', number: '0309-6687249' },
+      { name: 'مظہر حسین', number: '0315-2639800' },
+    ],
   },
 
   /**
    * Admin ka WhatsApp button ye paigham bhejta hai. {name} = mehmaan ka naam, {link} = us ka card.
-   * PLACEHOLDER: client se pooch kar badlein.
    */
   share: {
-    message: 'السلام علیکم\n{name}\nآپ کے لیے دعوت نامہ:\n{link}',
+    message: 'السلام علیکم\n{name}\nآپ کے لیے شادی کا دعوت نامہ:\n{link}',
   },
 
   /** Card ke bilkul aakhir mein banane wale ka naam. Naam par click se is number ki WhatsApp chat khulti hai. */
@@ -88,7 +95,7 @@ export const wedding = {
     name: 'Muhammad Umar',
     whatsapp: '923107029087',
     message:
-      'Assalam-o-Alaikum Umar! Maine Mazhar aur Azhan ka digital wedding card dekha, bohat acha laga. Mujhe bhi aisa card banwana hai.',
+      'Assalam-o-Alaikum Umar! Maine Mazhar aur Azhar ka digital wedding card dekha, bohat acha laga. Mujhe bhi aisa card banwana hai.',
   },
 } as const;
 

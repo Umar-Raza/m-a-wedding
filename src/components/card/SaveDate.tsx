@@ -33,19 +33,21 @@ export function SaveDate({ events }: { events: WeddingEvent[] }) {
 
         <div className="mt-10" data-reveal>
           <p className="text-[1.15rem]">رابطہ</p>
-          <p className="flex flex-wrap justify-center gap-x-7 text-[1.2rem]">
-            {wedding.contact.phones.map((n) => (
-              <a
-                key={n}
-                dir="ltr"
-                className="py-1 font-serif whitespace-nowrap text-maroon underline decoration-gold underline-offset-8"
-                href={tel(n)}
-                aria-label={`کال کریں ${n}`}
-              >
-                {n}
-              </a>
+          <ul className="mt-3 flex flex-col items-center gap-4">
+            {wedding.contact.phones.map((p) => (
+              <li key={p.number}>
+                <p className="text-[1.05rem] text-ink/80">{p.name}</p>
+                <a
+                  dir="ltr"
+                  className="inline-block py-1 font-serif text-[1.2rem] whitespace-nowrap text-maroon underline decoration-gold underline-offset-8"
+                  href={tel(p.number)}
+                  aria-label={`${p.name} کو کال کریں ${p.number}`}
+                >
+                  {p.number}
+                </a>
+              </li>
             ))}
-          </p>
+          </ul>
         </div>
       </div>
     </section>

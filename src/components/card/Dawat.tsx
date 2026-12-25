@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { wedding } from '@/config/wedding';
 import type { Guest } from '@/lib/guests';
 import { Divider, Edge } from './patterns';
@@ -34,11 +35,15 @@ export function Dawat({ guest, grooms }: { guest: Guest; grooms: { name: string 
       </div>
 
       <h1 className="my-2 text-[clamp(2.4rem,12vw,3rem)] leading-loose text-maroon" data-write>
+        {/* Har naam (aur us se pehle ka "اور") ek saath rahe, tang screen par "حسین" akela neeche na jaye */}
         {grooms.map((g, i) => (
-          <span key={g.name}>
-            {i > 0 && <span className="text-[0.55em] text-gold-dark"> اور </span>}
-            {g.name}
-          </span>
+          <Fragment key={g.name}>
+            {i > 0 && ' '}
+            <span className="whitespace-nowrap">
+              {i > 0 && <span className="text-[0.55em] text-gold-dark">اور </span>}
+              {g.name}
+            </span>
+          </Fragment>
         ))}
       </h1>
 

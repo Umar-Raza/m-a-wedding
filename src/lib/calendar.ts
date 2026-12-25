@@ -12,7 +12,7 @@ function eventLocation(e: WeddingEvent): string {
   return `${e.venue}، ${e.address}`;
 }
 
-const details = `رابطہ: ${wedding.contact.phones.join(', ')}`;
+const details = `رابطہ: ${wedding.contact.phones.map((p) => `${p.name} ${p.number}`).join('، ')}`;
 
 /** Android / Google Calendar ke liye link */
 export function googleCalendarUrl(e: WeddingEvent): string {

@@ -56,7 +56,7 @@ Local ke liye `.env.local` (git mein nahi jata; is computer par random `ADMIN_PA
 
 ## 4. Roz ka kaam: mehmaan aur links
 
-**Ek mehmaan:** `/admin` → "Naya mehmaan" → naam (Urdu, card par aise hi), link ka naam (angrezi, misal `ahmed`; system `-482` jaise 3 hindse lagata hai), afraad, kis ka mehmaan (Mazhar / Azhan / dono), events, WhatsApp number (optional), note → "Mehmaan banayein". Usi waqt WhatsApp aur Copy link button aate hain; "Ek aur mehmaan" se agla.
+**Ek mehmaan:** `/admin` → "Naya mehmaan" → naam (Urdu, card par aise hi), link ka naam (angrezi, misal `ahmed`; system `-482` jaise 3 hindse lagata hai), afraad, kis ka mehmaan (Mazhar / Azhar / dono), events, WhatsApp number (optional), note → "Mehmaan banayein". Usi waqt WhatsApp aur Copy link button aate hain; "Ek aur mehmaan" se agla.
 
 List mein upar totals (mehmaan, afraad, har event ke afraad), search, aur har mehmaan ke WhatsApp, Copy link, edit aur delete.
 

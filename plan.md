@@ -2,7 +2,7 @@
 
 > **Status:** 2026-12-23 · Phase 0, 1 aur 2 mukammal: card database se aata hai, admin panel (`/admin`) se mehmaan banate, badalte, mitate aur WhatsApp par bhejte hain. Local par database PGlite (DD-02); Neon/Vercel abhi baaqi. Agla: Phase 3 (OG preview, CSV, asli phone).
 >
-> **Client ke faisle (2026-12-22):** do bhaiyon **Mazhar** aur **Azhan** ki shadi ("M & A"). Card par sirf dulhe ka naam. Saare events saanjhe. Har mehmaan Mazhar, Azhan ya dono ka (DD-13). Link `/ahmed-482` (DD-04). Card Urdu mein (DD-14).
+> **Client ke faisle (2026-12-22):** do bhaiyon **Mazhar** aur **Azhar** ki shadi ("M & A"). Card par sirf dulhe ka naam. Saare events saanjhe. Har mehmaan Mazhar, Azhar ya dono ka (DD-13). Link `/ahmed-482` (DD-04). Card Urdu mein (DD-14).
 > **Related:** [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md) · [OPERATIONS.md](OPERATIONS.md)
 > **Pichla project:** `D:\Mubashar wedding card` (Astro, ek hi card sab ke liye). Design wahin se aayega.
 
@@ -53,7 +53,7 @@ Events code mein rehte hain (DD-05), mehmaan database mein.
 
 ```ts
 export const wedding = {
-  grooms: { mazhar: { name: 'مظہر', en: 'Mazhar' }, azhan: { name: 'اذہان', en: 'Azhan' } },
+  grooms: { mazhar: { name: 'مظہر حسین', en: 'Mazhar' }, azhan: { name: 'اظہر حسین', en: 'Azhar' } }, // key `azhan` purani, na badlein
   host: '…',
   invite: { before: 'اپنے پیارے {beta}', after: '…' }, // {beta} = بیٹے / بیٹوں
   events: [
@@ -105,7 +105,7 @@ Admin ke kaam Server Actions se honge. Alag API ki zaroorat nahi.
 
 Pichle card ka design wahi hai, zubaan Urdu (DD-14). Ye cheezein mehmaan ke hisab se badalti hain (`src/components/card/`):
 
-1. **Lifafa:** upar "بخدمت" aur mehmaan ka naam. Andar ke card par dulhe ka naam (ya "مظہر و اذہان"). Mohar par "کھولیں".
+1. **Lifafa:** upar "بخدمت" aur mehmaan ka naam. Andar ke card par dulhe ka naam (ya "مظہر حسین و اظہر حسین"). Mohar par "کھولیں".
 2. **Hero:** Bismillah mehrab, ayat aur tarjuma (pichle jaisa).
 3. **Dawat:** "بخدمت {naam} و اہلِ خانہ", phir "دعوت برائے 5 افراد". Neeche "اپنے پیارے بیٹے/بیٹوں" aur us mehmaan ke dulhe ka naam (DD-13).
 4. **Events:** sirf us mehmaan ke events, tareekh ke hisab se. Har event ek mehrab, ek "لوکیشن دیکھیں" button.
@@ -121,7 +121,7 @@ Har section ka sirf ek CTA. Ek hi baat do teen tareeqon se nahi dikhani (DD-10).
 
 - **List:** naam, members, events (chhote badges), link copy button, WhatsApp button, edit.
 - **Upar:** total mehmaan, total afraad, har event ke total afraad (catering ke liye kaam ka hai).
-- **Add/Edit form:** naam (Urdu, card par aise hi), **link ka naam** (angrezi, misal "ahmed"; system `-482` jaise 3 hindse lagata hai), family count, kis ka mehmaan (Mazhar / Azhan / dono), events (checkbox), phone (optional), note.
+- **Add/Edit form:** naam (Urdu, card par aise hi), **link ka naam** (angrezi, misal "ahmed"; system `-482` jaise 3 hindse lagata hai), family count, kis ka mehmaan (Mazhar / Azhar / dono), events (checkbox), phone (optional), note.
 - **WhatsApp button:** `https://wa.me/<phone>?text=<message + link>`. Phone na ho to `wa.me/?text=` khulega aur client khud contact chunega.
 - **Naam badalne par slug nahi badlega,** kyunke link bheja ja chuka ho sakta hai.
 - Mobile par bhi chale, kyunke client zyada tar phone se kaam karega.
@@ -151,7 +151,7 @@ Har section ka sirf ek CTA. Ek hi baat do teen tareeqon se nahi dikhani (DD-10).
 - [x] Slug: admin ka likha naam saaf karna + 3 random hindse, takrao par dobara (`onConflictDoNothing`) + tests
 - [x] Verification (§9) 2-5 local production build par: Playwright se 26 checks (login, ghalat password, bina login action, add/edit/delete, edit ke baad card par naya naam, delete ke baad 404, card mein phone nahi)
 - [x] Neon project (Singapore) + `guests` table migrate (2026-12-23)
-- [ ] Vercel par deploy (aap ke/client ke account se, DD-03), function region `sin1`
+- [x] Vercel par deploy (2026-12-25). Baaqi: function region `sin1` aur `NEXT_PUBLIC_SITE_URL` confirm, DD-03 (Hobby ya client ka account) asli launch se pehle
 
 ### Phase 3: Share aur polish
 - [ ] Har mehmaan ka OG image (DD-08), WhatsApp par asli test
@@ -176,14 +176,23 @@ Har section ka sirf ek CTA. Ek hi baat do teen tareeqon se nahi dikhani (DD-10).
 ## 10. Client se poochna hai
 
 **Jawab mil gaye (2026-12-22):**
-- ~~Naam~~: do bhai, Mazhar aur Azhan. Sirf dulhe ka naam, dulhan ka nahi (DD-13).
-- ~~Events~~: saare saanjhe. Har mehmaan Mazhar, Azhan ya dono ka.
+- ~~Naam~~: do bhai, Mazhar aur Azhar. Sirf dulhe ka naam, dulhan ka nahi (DD-13).
+- ~~Events~~: saare saanjhe. Har mehmaan Mazhar, Azhar ya dono ka.
 - ~~Zubaan~~: filhal Urdu, baad mein dekhenge (DD-14). Family count: "دعوت برائے 5 افراد".
 - ~~URL~~: admin ka likha chhota naam + 3 random hindse, `/ahmed-482` (DD-04).
 
+**Jawab mil gaye (2026-12-25):**
+- ~~Poore naam~~: **مظہر حسین** aur **اظہر حسین** (pehle "Azhan" samjha tha; code ki andar ki key `azhan` hi rakhi, kyunke DB mein mehmaan isi key se save hain).
+- ~~Tareekhein~~: مہندی 31 جنوری 2027، بارات 1 فروری، ولیمہ 2 فروری.
+- ~~Venue~~:
+  - Mehndi: رہائش گاہ، بدر کالونی، گلی نمبر 3، نزد ثانی چوک.
+  - Baraat: usi ghar se rawana hogi (card par "رہائش گاہ سے روانگی")، khana عشائیہ.
+  - Walima: جنت فارم ہاؤس, "Bari 79 Metro Pul Road Furniture Market Fsd." (card par "بڑی اناسی، میٹرو پل روڈ، فرنیچر مارکیٹ، فیصل آباد").
+- ~~Walidain~~: محمد نعیم اور اہلِ خانہ.
+
 **Abhi baaqi:**
-1. Har event ki tareekh, waqt, venue, address aur map link. Khana (عشائیہ / ظہرانہ)?
-2. "Azhan" ke Urdu hijje: اذہان ya اذان? Host (walidain) ka naam, aur footer ke "اہلِ خانہ …" mein kya likhna hai. Rabte ke numbers.
+1. Har event ka **waqt** aur **map link** (client baad mein dega; abhi config mein PLACEHOLDER waqt hain).
+2. ~~Rabte ke numbers~~: افضال حسین، اظہر حسین، مظہر حسین (2026-12-25). (Footer: "محمد نعیم اور اہلِ خانہ"; WhatsApp message: "آپ کے لیے شادی کا دعوت نامہ" — dono ho gaye, 2026-12-25.)
 3. Pakistani tareeqa "شام 7 بجے" theek hai? (Abhi 4 se 8 baje "شام", 8 ke baad "رات".)
 4. Apna domain chahiye (misal `ma-wedding.com`, ~$10-15 saal)? Ya free `*.vercel.app` kaafi hai?
 5. Mehmaan list kaun daalega: client khud (admin panel) ya aap (CSV)?

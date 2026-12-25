@@ -7,7 +7,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 export const metadata: Metadata = {
   // WhatsApp preview ke liye asli URL zaroori hai (DD-08)
   metadataBase: new URL(siteUrl),
-  title: 'دعوتِ شادی | مظہر و اذہان',
+  title: 'دعوتِ شادی | مظہر و اظہر',
   description: 'آپ کو دعوت دی جاتی ہے',
   // Kisi mehmaan ka card Google par na aaye (DD-09)
   robots: { index: false, follow: false },

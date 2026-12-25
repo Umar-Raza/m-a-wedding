@@ -22,7 +22,7 @@ Naya faisla neeche aakhri number ke baad jor dein. Purana faisla badle to us ka 
 | DD-10 | Design pichle card (Mubashar wedding card) se | Manzoor |
 | DD-11 | v1 mein RSVP nahi | Tajweez (client) |
 | DD-12 | Code wale folder ke naam mein `&` nahi | Manzoor (ho gaya: `D:\MA wedding`) |
-| DD-13 | Do dulhe (Mazhar, Azhan), saanjhe events, mehmaan ek ya dono ka | Manzoor (client) |
+| DD-13 | Do dulhe (Mazhar, Azhar), saanjhe events, mehmaan ek ya dono ka | Manzoor (client) |
 | DD-14 | Card Urdu mein, hindse angrezi (Lora) | Manzoor (client: "filhal") |
 | DD-15 | `partialPrefetching` band | Manzoor |
 | DD-16 | Local database PGlite, production Neon | Manzoor |
@@ -202,11 +202,11 @@ Naya faisla neeche aakhri number ke baad jor dein. Purana faisla badle to us ka 
 
 ## DD-13: Do dulhe, saanjhe events, mehmaan ek ya dono ka
 
-**Faisla (client, 2026-12-22):** ye do bhaiyon, **Mazhar** aur **Azhan**, ki shadi hai ("M & A"). Card par sirf dulhe ka naam, dulhan ka nahi. Saare events (Mehndi, Baraat, Walima) dono ke saanjhe hain. Har mehmaan ke paas `grooms` array hai: `['mazhar']`, `['azhan']` ya dono.
+**Faisla (client, 2026-12-22):** ye do bhaiyon, **Mazhar** aur **Azhar**, ki shadi hai ("M & A"). Card par sirf dulhe ka naam, dulhan ka nahi. Saare events (Mehndi, Baraat, Walima) dono ke saanjhe hain. Har mehmaan ke paas `grooms` array hai: `['mazhar']`, `['azhan']` ya dono.
 
 **Card par asar:**
 - Ek bhai ka mehmaan: "اپنے پیارے بیٹے" aur sirf us ka naam. Lifafe ke andar bhi wahi naam.
-- Dono ka mehmaan: "اپنے پیارے بیٹوں" aur "مظہر اور اذہان".
+- Dono ka mehmaan: "اپنے پیارے بیٹوں" aur "مظہر حسین اور اظہر حسین".
 - Events aur calendar mein farq nahi, kyunke events saanjhe hain. `.ics` mein dono naam.
 
 **Wajah:** client ne kaha "dono ke apne apne mehmaan honge". Events saanjhe hain, is liye har event ke saath bhai likhne ki zaroorat nahi. Ek mehmaan ka ek hi link aur card rahe.

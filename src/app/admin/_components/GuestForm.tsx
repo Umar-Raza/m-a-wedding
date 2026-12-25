@@ -111,7 +111,7 @@ function GuestFormInner({ action, defaults, slug, onAnother }: { action: Action;
       <CheckGroup
         name="grooms"
         legend="Kis ka mehmaan"
-        hint="Dono ka ho to dono chunein: card par “مظہر اور اذہان” aayega."
+        hint="Dono ka ho to dono chunein: card par “مظہر حسین اور اظہر حسین” aayega."
         options={groomOptions}
         checked={v.grooms}
         error={errors.grooms}

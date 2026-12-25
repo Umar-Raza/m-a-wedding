@@ -31,7 +31,7 @@ describe('guest', () => {
   });
 
   it('dulhe config ki tarteeb mein', () => {
-    expect(guestGrooms(guest).map((g) => g.en)).toEqual(['Mazhar', 'Azhan']);
+    expect(guestGrooms(guest).map((g) => g.en)).toEqual(['Mazhar', 'Azhar']);
   });
 });
 

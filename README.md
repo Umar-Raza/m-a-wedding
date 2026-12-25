@@ -1,6 +1,6 @@
 # M&A Wedding
 
-Mazhar aur Azhan (do bhai) ki shadi ka digital card, **har mehmaan ke liye alag**. Link mein mehmaan ka naam (`/ahmed-482`), card par us ki family ke afraad, kis bhai ka mehmaan hai, aur sirf wahi events jin mein use bulaya gaya hai. Card Urdu mein. Ek chhota admin panel (`/admin`) bhi hai jahan client mehmaan daalta hai aur WhatsApp par link bhejta hai.
+Mazhar aur Azhar (do bhai) ki shadi ka digital card, **har mehmaan ke liye alag**. Link mein mehmaan ka naam (`/ahmed-482`), card par us ki family ke afraad, kis bhai ka mehmaan hai, aur sirf wahi events jin mein use bulaya gaya hai. Card Urdu mein. Ek chhota admin panel (`/admin`) bhi hai jahan client mehmaan daalta hai aur WhatsApp par link bhejta hai.
 
 Design `D:\Mubashar wedding card` wale card jaisa hai.
 
