@@ -278,6 +278,8 @@
   color: var(--color-cream);
   font-size: 0.85rem;
   line-height: 1.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
 }
 .leaf b {
   font-family: var(--font-serif);

@@ -3,7 +3,8 @@
 import { updateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { checkPassword, endSession, requireAdmin, startSession } from '@/lib/auth';
-import { deleteGuestRow, guestTag, insertGuest, updateGuestRow } from '@/db/queries';
+import { deleteGuestRow, existingNamesAndSlugs, guestTag, insertGuest, insertGuestsBulk, normalName, updateGuestRow } from '@/db/queries';
+import { parseGuestCsv, type ImportRow } from '@/lib/guest-import';
 import { formValues, parseGuestForm, type GuestField, type GuestFormValues } from '@/lib/guest-form';
 
 /* Har action pehle `requireAdmin()`: proxy ke baghair bhi koi action nahi chalta (DD-06, plan §9.4). */
@@ -70,4 +71,72 @@ export async function deleteGuest(id: string): Promise<{ ok: boolean }> {
   const slug = await deleteGuestRow(id);
   if (slug) updateTag(guestTag(slug));
   return { ok: Boolean(slug) };
+}
+
+/* ------------------------------ CSV import ------------------------------ */
+
+export interface PreviewRow {
+  line: number;
+  name: string;
+  /** "/ahmed-482" (backup) ya "/ahmed-###" (naya) */
+  link: string;
+  familyCount: number | null;
+  grooms: string[];
+  eventKeys: string[];
+  phone: string | null;
+  errors: string[];
+  /** Ye naam (ya backup ka link) pehle se list mein hai */
+  duplicate: 'name' | 'slug' | null;
+}
+
+export type ImportPreview = { ok: true; rows: PreviewRow[] } | { ok: false; error: string };
+
+function markDuplicates(rows: ImportRow[], existing: { names: Set<string>; slugs: Set<string> }) {
+  return rows.map((r) => ({
+    row: r,
+    duplicate: r.slug && existing.slugs.has(r.slug) ? ('slug' as const) : existing.names.has(normalName(r.name)) ? ('name' as const) : null,
+  }));
+}
+
+/** Pehle sirf dikhana: kaun se mehmaan banenge, kis mein ghalti hai, kaun pehle se hai. Kuch save nahi hota. */
+export async function previewImport(text: string): Promise<ImportPreview> {
+  await requireAdmin();
+  const parsed = parseGuestCsv(String(text));
+  if (!parsed.ok) return parsed;
+  const marked = markDuplicates(parsed.rows, await existingNamesAndSlugs());
+  return {
+    ok: true,
+    rows: marked.map(({ row: r, duplicate }) => ({
+      line: r.line,
+      name: r.name,
+      link: r.slug ? `/${r.slug}` : r.slugBase ? `/${r.slugBase}-###` : '',
+      familyCount: r.data?.familyCount ?? null,
+      grooms: r.data?.grooms ?? [],
+      eventKeys: r.data?.eventKeys ?? [],
+      phone: r.data?.phone ?? null,
+      errors: r.errors,
+      duplicate,
+    })),
+  };
+}
+
+export type ImportResult = { ok: true; created: number; skipped: number; failed: number } | { ok: false; error: string };
+
+/**
+ * Asal save. File dobara yahin jaanchi jati hai (browser ke preview par bharosa nahi).
+ * Ghalti wali rows aur backup ke pehle se maujood links hamesha chhor diye jate hain;
+ * jin ka naam pehle se hai woh sirf `withDuplicateNames` par.
+ */
+export async function importGuests(text: string, withDuplicateNames: boolean): Promise<ImportResult> {
+  await requireAdmin();
+  const parsed = parseGuestCsv(String(text));
+  if (!parsed.ok) return parsed;
+  const marked = markDuplicates(parsed.rows, await existingNamesAndSlugs());
+  const take = marked.filter(({ row, duplicate }) => row.data && duplicate !== 'slug' && (duplicate !== 'name' || withDuplicateNames));
+
+  const slugs = await insertGuestsBulk(take.map(({ row }) => ({ data: row.data!, slugBase: row.slugBase, slug: row.slug })));
+  const created = slugs.filter((s): s is string => Boolean(s));
+  // Kisi ne ye link pehle khola ho to "nahi mila" cache mein ho sakta hai
+  created.forEach((s) => updateTag(guestTag(s)));
+  return { ok: true, created: created.length, skipped: marked.length - take.length, failed: take.length - created.length };
 }

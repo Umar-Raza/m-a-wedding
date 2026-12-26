@@ -1,6 +1,6 @@
 # Project Plan: M&A Wedding (har mehmaan ka apna card)
 
-> **Status:** 2026-12-23 · Phase 0, 1 aur 2 mukammal: card database se aata hai, admin panel (`/admin`) se mehmaan banate, badalte, mitate aur WhatsApp par bhejte hain. Local par database PGlite (DD-02); Neon/Vercel abhi baaqi. Agla: Phase 3 (OG preview, CSV, asli phone).
+> **Status:** 2026-12-26 · Phase 0, 1 aur 2 mukammal, live (Vercel + Neon). Phase 3: WhatsApp preview aur CSV import/export ban gaye. Baaqi: asli Android/iPhone aur WhatsApp par test.
 >
 > **Client ke faisle (2026-12-22):** do bhaiyon **Mazhar** aur **Azhar** ki shadi ("M & A"). Card par sirf dulhe ka naam. Saare events saanjhe. Har mehmaan Mazhar, Azhar ya dono ka (DD-13). Link `/ahmed-482` (DD-04). Card Urdu mein (DD-14).
 > **Related:** [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md) · [OPERATIONS.md](OPERATIONS.md)
@@ -42,7 +42,7 @@ Pichle project mein sab mehmaanon ko ek hi link jata tha. Is dafa har mehmaan ka
 | Database | **Neon Postgres (free plan)** + Drizzle ORM | DD-02 |
 | Hosting | Vercel (Hobby) | DD-03 |
 | Admin login | Ek password (env var) + signed cookie (`jose`) | DD-06 |
-| WhatsApp preview | `opengraph-image.tsx` (`next/og`) har mehmaan ke liye | DD-08 |
+| WhatsApp preview | Har mehmaan ka title; Urdu tasveer pehle se bani (`tools/make-og.mjs`) | DD-08 |
 | Fonts | `next/font/local`: pichle project wali woff2 files | DD-10 |
 
 ## 4. Data model
@@ -91,7 +91,7 @@ Ek mehmaan ki row ~200 bytes hai. 1,000 mehmaan bhi 1 MB se kam hain, free plan 
 |---|---|---|
 | `/` | Koi bhi | Sada page: "Ye dawat naam se bheji gayi hai, apna link kholein". Mehmaanon ki list kabhi nahi dikhayega |
 | `/[slug]` | Mehmaan | Us ka card. Slug na mile to shaistagi wala 404 |
-| `/[slug]/opengraph-image` | WhatsApp | Mehmaan ke naam wali preview tasveer |
+| `/og/*.jpg` | WhatsApp | Preview ki tasveer (pehle se bani, DD-08). Mehmaan ka naam preview ke title mein |
 | `/admin/login` | Client / aap | Password |
 | `/admin` | Client / aap | Mehmaanon ki list, search, totals, delete, link copy, WhatsApp button |
 | `/admin/new` | Client / aap | Naya mehmaan; save ke baad usi waqt WhatsApp/copy |
@@ -154,8 +154,8 @@ Har section ka sirf ek CTA. Ek hi baat do teen tareeqon se nahi dikhani (DD-10).
 - [x] Vercel par deploy (2026-12-25). Baaqi: function region `sin1` aur `NEXT_PUBLIC_SITE_URL` confirm, DD-03 (Hobby ya client ka account) asli launch se pehle
 
 ### Phase 3: Share aur polish
-- [ ] Har mehmaan ka OG image (DD-08), WhatsApp par asli test
-- [ ] CSV import/export (tab tak backup: Neon dashboard / `npm run db:studio`)
+- [x] WhatsApp preview (DD-08, 2026-12-26): har mehmaan ka title + Urdu tasveer (dulhe ke hisab se). Baaqi: WhatsApp par asli test
+- [x] CSV import/export (2026-12-26): `/admin/import` (preview, phir save; backup wapas purane link ke saath), `/admin/export`
 - [ ] Asli Android + iPhone par test
 
 ### Phase 4 (optional)

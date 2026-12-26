@@ -22,7 +22,9 @@ export function SaveDate({ events }: { events: WeddingEvent[] }) {
   });
 
   const first = events[0];
-  const { day, month } = dateParts(eventStart(first));
+  const { day } = dateParts(eventStart(first));
+  // Calendar ke patte par angrezi mahina, jaise phone ke calendar mein: "JAN"
+  const month = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'Asia/Karachi' }).format(eventStart(first));
   // English mein: "Mehndi & Walima", "Mehndi, Baraat & Walima", ek ho to "Walima · 2 February 2027"
   const names = events.map((e) => e.en);
   const summary =

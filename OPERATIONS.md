@@ -3,7 +3,7 @@
 Setup, deploy, mehmaan daalna, backup, aur kuch kharab ho to kya karna hai.
 Design ki wajahat ke liye [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md) dekhein.
 
-> **Status:** 2026-12-23 · Phase 0, 1 aur 2 ho chuke: card database se, admin panel (login, add/edit/delete, link copy, WhatsApp). Local par database PGlite hai. Neon project ban gaya aur table migrate ho chuki (Singapore). Vercel deploy, CSV aur OG preview abhi **baaqi** hain.
+> **Status:** 2026-12-23 · Phase 0, 1 aur 2 ho chuke: card database se, admin panel (login, add/edit/delete, link copy, WhatsApp). Local par database PGlite hai. Neon project ban gaya aur table migrate ho chuki (Singapore). Vercel deploy ho chuka (2026-12-25). 2026-12-26: WhatsApp preview aur CSV import/export ban gaye.
 
 ## 1. Mahol (environments)
 
@@ -37,7 +37,7 @@ Local ke liye `.env.local` (git mein nahi jata; is computer par random `ADMIN_PA
 | `DATABASE_URL` | Neon connection string. Vercel Marketplace se jorne par khud lag jata hai |
 | `ADMIN_PASSWORD` | Admin login ka password, kam se kam 16 huroof (DD-06) |
 | `SESSION_SECRET` | Cookie sign karne ki chabi, kam se kam 32 huroof: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Badalne se sab log out |
-| `NEXT_PUBLIC_SITE_URL` | Asli site URL, misal `https://ma-wedding.vercel.app`. OG preview aur admin ke copy/WhatsApp link isi se bante hain (na ho to admin jis domain par khula hai wahi) |
+| `NEXT_PUBLIC_SITE_URL` | Asli site URL, misal `https://ma-wedding.vercel.app`. OG preview, CSV export ke link aur admin ke copy/WhatsApp link isi se bante hain. Na ho to Vercel ka production domain (`VERCEL_PROJECT_PRODUCTION_URL`, Vercel khud deta hai), aur admin mein jis domain par khula hai wahi. Apna domain lagayein to ise zaroor set karein |
 
 `DATABASE_URL`, `ADMIN_PASSWORD` aur `SESSION_SECRET` ke aage kabhi `NEXT_PUBLIC_` na lagayein (DD-09).
 
@@ -60,16 +60,18 @@ Local ke liye `.env.local` (git mein nahi jata; is computer par random `ADMIN_PA
 
 List mein upar totals (mehmaan, afraad, har event ke afraad), search, aur har mehmaan ke WhatsApp, Copy link, edit aur delete.
 
-**Bahut se mehmaan (CSV, Phase 3, abhi nahi bana):** `/admin/import` par file upload. Columns:
+**Bahut se mehmaan (CSV):** admin header ka upload button (`/admin/import`). Wahan "Namoona file" bhi hai. Columns:
 
 ```csv
-name,family_count,events,phone,note
-Ahmed Raza,5,baraat|walima,03001234567,dulhan ke chacha
-Bilal Khan,2,walima,,
+name,link_name,family,groom,events,phone,note
+جناب احمد رضا صاحب,ahmed-raza,4,mazhar,all,0300 1234567,chacha
+محترمہ فاطمہ بی بی,fatima,2,both,"baraat, walima",,
 ```
 
-- `events` mein keys `|` se alag hon, aur wahi hon jo `src/config/wedding.ts` mein hain.
-- Save se pehle preview mein ghalat rows laal dikhengi. Sab theek ho tabhi save karein.
+- `groom`: `mazhar`, `azhar` ya `both`. `events`: `mehndi`, `baraat`, `walima` (comma, space ya `|` se alag) ya `all`. Urdu (مہندی، ولیمہ) bhi chalta hai.
+- Excel mein **"CSV UTF-8"** se save karein, warna Urdu naam kharab hote hain (import page khud bata deta hai). `;` wali CSV bhi chalti hai.
+- File chunte hi preview: ghalat rows laal (chhor di jati hain), jo naam pehle se list mein hain un par nishan (checkbox se phir bhi bana sakte hain). Save par server file dobara jaanchta hai.
+- Har row wahi qaide jo admin form ke (`parseGuestForm`). Ek dafa mein 1000 tak.
 
 **Link bhejna:** WhatsApp button se pehle se likha message khulta hai (`src/config/wedding.ts` → `share.message`). Number ho to seedha us ki chat, warna WhatsApp contact chunwata hai. Bhejne se pehle ek dafa link khud khol kar dekh lein.
 
@@ -79,11 +81,11 @@ Bilal Khan,2,walima,,
 
 ## 5. Backup
 
-- **Abhi (Phase 2):** CSV export abhi nahi bana. Tab tak Neon dashboard ya `npm run db:studio` se.
+- Admin header ka download button (`/admin/export`): saare mehmaan, link ke saath. Excel mein khul jati hai (BOM ke saath UTF-8).
 - **Har bara kaam (CSV import, bahut se edits) se pehle aur baad** `/admin/export` se CSV download karein.
 - Shadi se ek din pehle aur shadi ke baad ek aakhri export client ko bhi de dein.
 - Neon free plan mein purane waqt par wapas jaane ki suhulat mehdood hai. Is par bharosa na karein, CSV hi asal backup hai.
-- Wapas laana ho to wahi CSV `/admin/import` se.
+- Wapas laana ho to wahi CSV `/admin/import` se: `slug` column wale mehmaan apne **purane link** ke saath bante hain, aur jo link pehle se hai woh chhor diya jata hai (do dafa import se kuch dohra nahi hota).
 
 ## 6. Folder ke naam mein `&`
 
@@ -103,7 +105,8 @@ Wajah: npm ke `.cmd` shims `cmd.exe` se chalte hain, aur `cmd` `&` ko do command
 | Mehmaan kehta hai link nahi khul raha (404) | Admin mein us ka slug dekhein. Link poora copy hua tha? Mehmaan delete to nahi hua? |
 | Edit ke baad card par purana naam | Cache saaf nahi hua. `src/app/admin/actions.ts` mein `updateTag(guestTag(slug))` check karein (DD-07) |
 | Pehla card der se khulta hai | Neon 5 minute baad so jata hai (DD-02). Thori der normal hai. Bohat zyada ho to Neon dashboard mein compute ka status dekhein |
-| WhatsApp preview nahi aa raha | `NEXT_PUBLIC_SITE_URL` / `metadataBase` asli URL par hai? `<site>/<slug>/opengraph-image` browser mein khul rahi hai? |
+| WhatsApp preview nahi aa raha | Page ke source mein `og:image` asli domain par hai (localhost nahi)? `<site>/og/both.jpg` browser mein khulti hai? Nahi to `NEXT_PUBLIC_SITE_URL` set karein |
+| Preview ki tasveer badalni hai (naam/tareekh) | `tools/og.html` badlein, phir `node tools/make-og.mjs` (Chrome chahiye), `public/og/*.jpg` commit karein |
 | WhatsApp purana preview dikha raha hai | WhatsApp preview cache karta hai. Naye chat mein link ke aakhir mein `?v=2` laga kar bhejein |
 | Admin login nahi ho raha | Login page par "set nahi" likha aaye to `ADMIN_PASSWORD` (16+) ya `SESSION_SECRET` (32+) chhota/ghaib hai. Vercel mein env var badalne ke baad redeploy kiya? |
 | Admin par "Kuch ghalat ho gaya" | Database tak nahi pahuncha. Vercel ke logs mein wahi code (digest) dhoondein. Local par: kahin do server ek `.pglite` to nahi khol rahe (§1)? |

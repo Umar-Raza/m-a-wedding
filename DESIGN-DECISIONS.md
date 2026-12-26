@@ -145,14 +145,17 @@ Naya faisla neeche aakhri number ke baad jor dein. Purana faisla badle to us ka 
 
 ## DD-08: Har mehmaan ka apna WhatsApp preview, English mein
 
-**Faisla:** `app/[slug]/opengraph-image.tsx` (`next/og`). Tasveer par "Ahmed Raza & Family, you are invited" aur couple ka naam, maroon/gold design mein. Title bhi naam ke saath.
+**Faisla (badla, 2026-12-26):** preview ka **title** har mehmaan ka ("جناب احمد رضا صاحب | دعوتِ شادی ...") aur neeche us ke events ("آپ بارات اور ولیمہ میں مدعو ہیں"). **Tasveer** Urdu mein pehle se bani: `public/og/both.jpg`, `mazhar.jpg`, `azhar.jpg`, mehmaan ke dulhe ke hisab se (`src/lib/og.ts`). `tools/make-og.mjs` inhein Chrome se banata hai (pichle card wala tareeqa).
+
+**Pehle socha tha:** `app/[slug]/opengraph-image.tsx` (`next/og`) par angrezi mein "Ahmed Raza & Family, you are invited". Nahi kiya: mehmaan ka naam Urdu mein hai, angrezi naam sirf link (`ahmed-482`) se milta jo aksar adhoora hota hai. Aur 2026-12-26 ko aazmaya: Satori Urdu par **crash** karta hai (`lookupType: 7 - substFormat: 1 is not yet supported`), Nastaliq aur Naskh dono.
 
 **Wajah:**
 - WhatsApp par link bhejte hi mehmaan ko apna naam nazar aaye. Shart #4 ka asal maza yahi hai.
 - Pichle card mein OG tasveer haath se banayi thi. Yahan har mehmaan ki alag chahiye, is liye code se.
 
 **Natija / qeemat:**
-- `next/og` (Satori) Urdu Nastaliq ko theek nahi jorta. Is liye preview **English** mein. Urdu chahiye to sirf pehle se bani tasveer ke andar.
+- Tasveer mein mehmaan ka naam nahi (sirf title mein). Naam tasveer mein chahiye to server par Urdu jorne wala kuch (misal harfbuzz) lagana parega.
+- Tasveer bhi har mehmaan ki ek hi URL par hai, is liye WhatsApp ek dafa cache kar leta hai aur jaldi khulti hai.
 - `metadataBase` asli URL par ho, warna preview nahi aayega (pichle card mein yahi galti hui thi).
 - WhatsApp preview cache karta hai. Design badalne ke baad purana preview dikhe to OPERATIONS §7 dekhein.
 
@@ -224,7 +227,7 @@ Naya faisla neeche aakhri number ke baad jor dein. Purana faisla badle to us ka 
 - Naam likhne wali animation dayen se bayen (RTL). Countdown ke hindse `direction: ltr`, warna "05" ulta "50" ban jata hai.
 - Urdu ke beech angrezi lafz (Google, Apple) Bodoni mein aate hain (`--font-urdu` mein fallback).
 
-**Natija / qeemat:** WhatsApp preview (DD-08) phir bhi angrezi rahega, kyunke `next/og` Nastaliq theek nahi jorta. Client angrezi ya dono zubaanein maange to `wedding.ts` mein text aur components ki labels badalni hongi.
+**Natija / qeemat:** WhatsApp preview (DD-08) ki tasveer pehle se bani Urdu hai, kyunke `next/og` Nastaliq nahi jor sakta. Client angrezi ya dono zubaanein maange to `wedding.ts` mein text aur components ki labels badalni hongi.
 
 ## DD-15: `partialPrefetching` band
 

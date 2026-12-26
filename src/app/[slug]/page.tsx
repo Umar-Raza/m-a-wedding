@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getGuest } from '@/db/queries';
 import { guestEvents, guestGrooms } from '@/lib/guests';
+import { shareMetadata } from '@/lib/og';
 import { InlineScript } from '@/components/card/InlineScript';
 import { CardMotion } from '@/components/card/CardMotion';
 import { Envelope } from '@/components/card/Envelope';
@@ -27,7 +28,10 @@ export async function generateMetadata({ params }: PageProps<'/[slug]'>): Promis
   const names = guestGrooms(guest)
     .map((g) => g.name)
     .join(' و ');
-  return { title: `${guest.name} | دعوتِ شادی ${names}` };
+  // WhatsApp preview: upar mehmaan ka naam, neeche us ke events (DD-08)
+  const events = guestEvents(guest).map((e) => e.title);
+  const list = events.length > 1 ? `${events.slice(0, -1).join('، ')} اور ${events.at(-1)}` : events[0];
+  return shareMetadata(`${guest.name} | دعوتِ شادی ${names}`, `آپ ${list} میں مدعو ہیں`, guest.grooms, `/${guest.slug}`);
 }
 
 /**

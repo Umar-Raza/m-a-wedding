@@ -75,7 +75,7 @@ export function CalendarSheet({
     <>
       <a className="cal" href={items[0].google} target="_blank" rel="noopener" onClick={open} data-reveal>
         <span className="leaf" aria-hidden="true">
-          <span>{leaf.month}</span>
+          <span lang="en">{leaf.month}</span>
           <b>{leaf.day}</b>
         </span>
         <span>

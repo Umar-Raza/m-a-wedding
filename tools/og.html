@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8" />
+<!--
+  WhatsApp preview ki tasveer (1200x630). tools/make-og.mjs ise Chrome mein kholta hai:
+  og.html?g=both | ?g=mazhar | ?g=azhar. Urdu yahan Chrome jorta hai, kyunke next/og (Satori) Nastaliq par toot jata hai (DD-08).
+-->
+<style>
+  @font-face { font-family: Urdu; src: url('../src/assets/fonts/mehr-nastaliq.woff2'); size-adjust: 128%; }
+  @font-face { font-family: Num; src: url('../src/assets/fonts/lora-numbers.woff2'); unicode-range: U+2D, U+30-3A; }
+  @font-face { font-family: Text; src: url('fonts/bodoni-moda-latin-500-normal.woff2'); }
+  body { margin: 0; width: 1200px; height: 630px; position: relative; overflow: hidden; text-align: center; color: #651119; }
+  svg { position: absolute; inset: 0; }
+  .t { position: absolute; left: 0; right: 0; margin: 0; white-space: nowrap; }
+  .ur { font-family: Urdu; direction: rtl; }
+  .and { font-size: 0.55em; color: #7d5f25; }
+</style>
+<svg id="bg" width="1200" height="630" xmlns="http://www.w3.org/2000/svg"></svg>
+<p class="t ur" style="top: 112px; font-size: 46px; line-height: 2; color: #7d5f25">دعوتِ شادی</p>
+<div id="names"></div>
+<p class="t" style="top: 540px; font: 30px/1.3 Text; letter-spacing: 0.04em; color: #33211a">31 January – 2 February 2027</p>
+<script>
+  // Naam src/config/wedding.ts wale. Wahan badlein to yahan bhi, phir: node tools/make-og.mjs
+  const grooms = { mazhar: 'مظہر حسین', azhar: 'اظہر حسین' };
+  const g = new URLSearchParams(location.search).get('g') ?? 'both';
+  document.getElementById('names').innerHTML =
+    g === 'both'
+      ? `<p class="t ur" style="top: 212px; font-size: 76px; line-height: 2">${grooms.mazhar}</p>
+         <p class="t ur" style="top: 350px; font-size: 76px; line-height: 2"><span class="and">اور </span>${grooms.azhar}</p>`
+      : `<p class="t ur" style="top: 262px; font-size: 92px; line-height: 2">${grooms[g]}</p>`;
+
+  const s = 60;
+  const star = (R) => Array.from({ length: 16 }, (_, i) => {
+    const a = (i * 22.5 * Math.PI) / 180, r = i % 2 ? R * 0.7654 : R;
+    return `${s / 2 + r * Math.cos(a)},${s / 2 + r * Math.sin(a)}`;
+  }).join(' ');
+  // Card wali mehrab: beech mein, taake chauras (square) preview mein bhi poori aaye
+  const arch = (i) => `M${270 + i} 640V${250 - i * 0.2}C${270 + i} ${150 + i} ${420 + i * 0.4} ${130 + i} ${500 + i * 0.2} ${100 + i}C${552 + i * 0.1} ${82 + i} ${582} ${60 + i} 600 ${18 + i * 1.5}C${618} ${60 + i} ${648 - i * 0.1} ${82 + i} ${700 - i * 0.2} ${100 + i}C${780 - i * 0.4} ${130 + i} ${930 - i} ${150 + i} ${930 - i} ${250 - i * 0.2}V640`;
+  document.getElementById('bg').innerHTML = `
+    <pattern id="p" width="${s}" height="${s}" patternUnits="userSpaceOnUse">
+      <polygon points="${star(30)}" fill="none" stroke="#c5a05a"/><polygon points="${star(12)}" fill="none" stroke="#c5a05a"/>
+    </pattern>
+    <rect width="1200" height="630" fill="#420b12"/><rect width="1200" height="630" fill="url(#p)" opacity=".28"/>
+    <path d="${arch(0)}" fill="#fbf5e7" stroke="#c5a05a" stroke-width="4"/>
+    <path d="${arch(16)}" fill="none" stroke="#c5a05a" stroke-width="1.8"/>`;
+</script>
