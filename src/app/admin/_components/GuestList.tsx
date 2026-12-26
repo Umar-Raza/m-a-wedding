@@ -87,7 +87,8 @@ function GuestRow({ guest: g }: { guest: GuestItem }) {
     <li className="grid gap-3 rounded-xl border bg-card p-4">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <p dir="rtl" lang="ur" className="text-lg leading-normal">
+          {/* Admin angrezi (ltr) hai: Urdu naam bhi baen se, link aur ginti ki seedh mein */}
+          <p dir="rtl" lang="ur" className="text-left text-lg leading-normal">
             {g.name}
           </p>
           <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
@@ -123,7 +124,12 @@ function GuestRow({ guest: g }: { guest: GuestItem }) {
         ))}
       </div>
 
-      {g.note && <p className="text-sm text-muted-foreground">{g.note}</p>}
+      {g.note && (
+        // Note Urdu mein bhi ho sakta hai
+        <p dir="auto" className="text-left text-sm text-muted-foreground">
+          {g.note}
+        </p>
+      )}
 
       <div className="flex flex-wrap gap-2">
         <WhatsAppButton slug={g.slug} name={g.name} phone={g.phone} />

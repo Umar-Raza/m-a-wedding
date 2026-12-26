@@ -1,7 +1,9 @@
 'use server';
 
 import { updateTag } from 'next/cache';
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { clearLoginFailures, loginBlockedFor, recordLoginFailure } from '@/lib/login-limit';
 import { checkPassword, endSession, requireAdmin, startSession } from '@/lib/auth';
 import { deleteGuestRow, existingNamesAndSlugs, guestTag, insertGuest, insertGuestsBulk, normalName, updateGuestRow } from '@/db/queries';
 import { parseGuestCsv, type ImportRow } from '@/lib/guest-import';
@@ -11,16 +13,28 @@ import { formValues, parseGuestForm, type GuestField, type GuestFormValues } fro
 
 export type LoginState = { error?: string };
 
+/** Vercel asli IP `x-forwarded-for` ke pehle hisse mein deta hai */
+async function clientIp(): Promise<string> {
+  const h = await headers();
+  return h.get('x-forwarded-for')?.split(',')[0].trim() || h.get('x-real-ip') || 'unknown';
+}
+
 export async function login(_: LoginState, form: FormData): Promise<LoginState> {
+  const ip = await clientIp();
+  const wait = loginBlockedFor(ip);
+  if (wait) return { error: `Bohat dafa ghalat password. ${Math.ceil(wait / 60)} minute baad dobara koshish karein.` };
+
   const result = checkPassword(String(form.get('password') ?? ''));
   if (result === 'not-configured') {
     return { error: 'Server par ADMIN_PASSWORD (16+ huroof) aur SESSION_SECRET (32+) set nahi. OPERATIONS §3 dekhein.' };
   }
   if (result === 'wrong') {
+    recordLoginFailure(ip);
     // Andaze se password aazmane walon ko dheema karne ke liye
     await new Promise((r) => setTimeout(r, 1000));
     return { error: 'Password ghalat hai.' };
   }
+  clearLoginFailures(ip);
   await startSession();
   redirect('/admin');
 }

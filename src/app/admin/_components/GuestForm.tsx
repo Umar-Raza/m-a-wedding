@@ -123,7 +123,7 @@ function GuestFormInner({ action, defaults, slug, onAnother }: { action: Action;
       </Field>
 
       <Field id="note" label="Note (sirf admin ke liye, optional)" error={errors.note}>
-        <Textarea id="note" name="note" defaultValue={v.note} placeholder="misal: dulhan ki khala" maxLength={300} rows={2} {...invalid('note', errors.note)} />
+        <Textarea id="note" name="note" dir="auto" defaultValue={v.note} placeholder="misal: dulhan ki khala" maxLength={300} rows={2} {...invalid('note', errors.note)} />
       </Field>
 
       <div className="flex gap-2">
@@ -266,7 +266,7 @@ function Created({ state, onAnother }: { state: Extract<GuestFormState, { status
           <CheckCircle2Icon className="mt-0.5 size-5 shrink-0 text-green-700" />
           <div className="grid gap-1">
             <p className="font-medium">Mehmaan ban gaya</p>
-            <p dir="rtl" lang="ur" className="text-lg">
+            <p dir="rtl" lang="ur" className="text-left text-lg">
               {state.name}
             </p>
             <p className="text-sm">

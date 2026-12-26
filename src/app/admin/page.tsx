@@ -50,17 +50,16 @@ async function Guests() {
 
   return (
     <div className="grid gap-4">
-      <section aria-label="Total" className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-        {stats.map((s) => (
-          <div key={s.label} className="rounded-xl border bg-card p-3">
-            <p className="text-xs text-muted-foreground">
+      {/* Mobile: upar 2 total, neeche 3 events ek line mein (6 khanon ka grid). sm se 5 barabar. */}
+      <section aria-label="Total" className="grid grid-cols-6 gap-2 sm:grid-cols-5">
+        {stats.map((s, i) => (
+          <div key={s.label} className={`rounded-xl border bg-card p-3 ${i < 2 ? 'col-span-3' : 'col-span-2'} sm:col-span-1`}>
+            <p className="truncate text-xs text-muted-foreground">
               {s.label}
               {s.hint && <span className="sr-only"> {s.hint}</span>}
             </p>
-            <p className="text-2xl font-semibold tabular-nums">
-              {s.value}
-              {s.families ? <span className="ms-1 text-sm font-normal text-muted-foreground">+ {s.families} family</span> : null}
-            </p>
+            <p className="text-2xl font-semibold tabular-nums">{s.value}</p>
+            {s.families ? <p className="text-xs text-muted-foreground tabular-nums">+ {s.families} family</p> : null}
           </div>
         ))}
         <p className="col-span-full text-xs text-muted-foreground">

@@ -110,6 +110,8 @@ Wajah: npm ke `.cmd` shims `cmd.exe` se chalte hain, aur `cmd` `&` ko do command
 | Preview ki tasveer badalni hai (naam/tareekh) | `tools/og.html` badlein, phir `node tools/make-og.mjs` (Chrome chahiye), `public/og/*.jpg` commit karein |
 | WhatsApp purana preview dikha raha hai | WhatsApp preview cache karta hai. Naye chat mein link ke aakhir mein `?v=2` laga kar bhejein |
 | Admin login nahi ho raha | Login page par "set nahi" likha aaye to `ADMIN_PASSWORD` (16+) ya `SESSION_SECRET` (32+) chhota/ghaib hai. Vercel mein env var badalne ke baad redeploy kiya? |
+| "Bohat dafa ghalat password" | Ek IP se 15 minute mein 5 ghalat password par login 15 minute band hota hai (hifazat). Intezar karein; jaldi ho to Vercel par Redeploy se ginti saaf ho jati hai |
+| Phone/laptop gum ho gaya jis par admin login tha | Vercel mein `SESSION_SECRET` naya bana kar Redeploy: sab purane login foran band. Logout sirf usi browser ka cookie mitata hai |
 | Admin par "Kuch ghalat ho gaya" | Database tak nahi pahuncha. Vercel ke logs mein wahi code (digest) dhoondein. Local par: kahin do server ek `.pglite` to nahi khol rahe (§1)? |
 | DB mein naya mehmaan save nahi ho raha | Neon free plan ki hadd (1 GB, 100 CU-hours mahana) to poori nahi hui? Neon dashboard → Usage |
 | Dev server atak gaya (504) | Server band karein, `.next` folder delete karein, dobara `npm run dev` |

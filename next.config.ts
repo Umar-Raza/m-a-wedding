@@ -7,6 +7,26 @@ const nextConfig: NextConfig = {
   partialPrefetching: false,
   // Local database (src/db/index.ts): apni .wasm files khud dhoondta hai, bundle karne se toot jata hai
   serverExternalPackages: ["@electric-sql/pglite"],
+  poweredByHeader: false,
+  // Hifazati headers, har page par
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          // Koi doosri site card ya admin ko <iframe> mein chhupa kar click na karwa sake
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          // Google Maps / Calendar ko mehmaan ka link (slug) na jaye
+          { key: "Referrer-Policy", value: "same-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

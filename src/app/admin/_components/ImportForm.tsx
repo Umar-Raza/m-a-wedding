@@ -9,7 +9,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { FULL_FAMILY } from '@/lib/guest-form';
-import { IMPORT_MAX_ROWS, sampleCsv } from '@/lib/guest-import';
+import { IMPORT_MAX_BYTES, IMPORT_MAX_ROWS, sampleCsv } from '@/lib/guest-import';
 import { importGuests, previewImport, type ImportPreview, type ImportResult } from '../actions';
 import { eventLabel, groomLabel } from './labels';
 
@@ -26,6 +26,12 @@ export function ImportForm() {
     if (!f) return;
     setResult(null);
     setPreview(null);
+    // Server Action 1 MB se bari file leta hi nahi; bhejne se pehle saaf jawab
+    if (f.size > IMPORT_MAX_BYTES) {
+      setFile(null);
+      setPreview({ ok: false, error: 'File bohat bari hai (1 MB se zyada). Do hisson mein kar ke daalein.' });
+      return;
+    }
     start(async () => {
       const text = await f.text();
       setFile({ name: f.name, text });
