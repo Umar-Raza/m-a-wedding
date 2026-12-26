@@ -5,14 +5,24 @@ import { useEffect, useRef, useState } from 'react';
 export interface CalendarItem {
   key: string;
   title: string;
-  /** "ہفتہ 20 فروری، شام 7 بجے" */
-  when: string;
+  /** "اتوار 31 جنوری" */
+  date: string;
+  /** "8:00 PM", Urdu jumle ke andar alag (bdi) taake ulta "PM 8:00" na ho */
+  time: string;
   google: string;
   ics: string;
 }
 
+function When({ item }: { item: CalendarItem }) {
+  return (
+    <>
+      {item.date}، <bdi lang="en">{item.time}</bdi>
+    </>
+  );
+}
+
 /**
- * "کیلنڈر میں شامل کریں": dabane par neeche se sheet. Section ka ek hi ishara (DD-10).
+ * "Add to Calendar": dabane par neeche se sheet. Section ka ek hi ishara (DD-10).
  * JS na ho to link seedha pehle event ka Google Calendar kholta hai.
  */
 export function CalendarSheet({
@@ -50,8 +60,7 @@ export function CalendarSheet({
   const options = (item: CalendarItem) => {
     const google = (
       <a key="g" className="btn btn-solid" href={item.google} target="_blank" rel="noopener" data-cal>
-        <span lang="en">Google</span>
-        {!short && ' کیلنڈر'}
+        <span lang="en">{short ? 'Google' : 'Google Calendar'}</span>
       </a>
     );
     const apple = (
@@ -70,18 +79,24 @@ export function CalendarSheet({
           <b>{leaf.day}</b>
         </span>
         <span>
-          <b className="block text-[1.2rem] leading-[1.9] font-normal text-maroon">کیلنڈر میں شامل کریں</b>
-          <span className="block text-[0.95rem] leading-[1.9] text-ink/80">{summary}</span>
+          <b lang="en" className="block text-[1.2rem] leading-[1.9] text-maroon">
+            Add to Calendar
+          </b>
+          <span lang="en" className="mt-1 block text-[0.85rem] leading-snug text-ink/80">
+            {summary}
+          </span>
         </span>
       </a>
 
-      <dialog ref={sheet} className="sheet" aria-label="کیلنڈر میں شامل کریں" onClick={onSheetClick}>
-        <p className="text-[1.3rem] text-maroon">کیلنڈر میں شامل کریں</p>
+      <dialog ref={sheet} className="sheet" aria-label="Add to Calendar" onClick={onSheetClick}>
+        <p lang="en" className="text-[1.3rem] text-maroon">
+          Add to Calendar
+        </p>
 
         {items.length === 1 ? (
           <>
             <p className="text-[1rem] text-ink/80">
-              {items[0].title}، {items[0].when}
+              {items[0].title}، <When item={items[0]} />
             </p>
             <div className="mt-5 space-y-3">{options(items[0])}</div>
           </>
@@ -90,7 +105,10 @@ export function CalendarSheet({
             {items.map((item) => (
               <li key={item.key} className="py-4">
                 <p className="text-[1.15rem] text-maroon">
-                  {item.title} <span className="text-[0.9rem] text-ink/80">· {item.when}</span>
+                  {item.title}{' '}
+                  <span className="text-[0.9rem] text-ink/80">
+                    · <When item={item} />
+                  </span>
                 </p>
                 <div className="mt-2 grid grid-cols-2 gap-2 [&_.btn]:h-12 [&_.btn]:text-[0.95rem]">{options(item)}</div>
               </li>

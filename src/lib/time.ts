@@ -15,7 +15,9 @@ export function eventEnd(e: WeddingEvent): Date {
 }
 
 export function mapLink(e: WeddingEvent): string {
-  return e.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${e.venue}, ${e.address}`)}`;
+  // Config `as const` hai: sab links bhare hon to TS khaali wala rasta "never" samajhta hai, is liye string
+  const url: string = e.mapUrl;
+  return url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${e.venue}, ${e.address}`)}`;
 }
 
 /** Tareekh ke hisse Urdu mein: ہفتہ / 20 / فروری / 2027. ur-PK mein hindse angrezi hi hote hain. */
@@ -30,16 +32,14 @@ export function dateParts(d: Date) {
 }
 
 /**
- * "شام 7 بجے", "دوپہر 1:30 بجے". Intl ur-PK "PM" deta hai, is liye apna.
+ * Card par waqt English mein: "8:00 PM", "6:30 PM" (client ka faisla, 2026-12-26).
  * Pakistan time (UTC+5, koi daylight saving nahi), is liye seedha +5 ghante.
  */
-export function formatTimeUr(d: Date): string {
+export function formatTimeEn(d: Date): string {
   const local = new Date(d.getTime() + 5 * 3_600_000);
   const h = local.getUTCHours();
-  const m = local.getUTCMinutes();
-  const period = h < 4 ? 'رات' : h < 12 ? 'صبح' : h < 16 ? 'دوپہر' : h < 20 ? 'شام' : 'رات';
-  const h12 = h % 12 || 12;
-  return `${period} ${m ? `${h12}:${String(m).padStart(2, '0')}` : h12} بجے`;
+  const m = String(local.getUTCMinutes()).padStart(2, '0');
+  return `${h % 12 || 12}:${m} ${h < 12 ? 'AM' : 'PM'}`;
 }
 
 /** Calendar formats ke liye UTC: 20270220T140000Z */

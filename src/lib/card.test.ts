@@ -1,17 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { wedding, type WeddingEvent } from '@/config/wedding';
-import { eventEnd, eventStart, formatTimeUr } from './time';
+import { eventEnd, eventStart, formatTimeEn } from './time';
 import { guestEvents, guestGrooms, toGuest, type Guest } from './guests';
 
 const at = (hhmm: string) => new Date(`2027-02-20T${hhmm}:00+05:00`);
 
-describe('formatTimeUr', () => {
-  it('Pakistan time mein din ka hissa aur ghanta', () => {
-    expect(formatTimeUr(at('19:00'))).toBe('شام 7 بجے');
-    expect(formatTimeUr(at('13:30'))).toBe('دوپہر 1:30 بجے');
-    expect(formatTimeUr(at('10:05'))).toBe('صبح 10:05 بجے');
-    expect(formatTimeUr(at('21:00'))).toBe('رات 9 بجے');
-    expect(formatTimeUr(at('00:00'))).toBe('رات 12 بجے');
+describe('formatTimeEn', () => {
+  it('Pakistan time, 12 ghante, AM/PM', () => {
+    expect(formatTimeEn(at('20:00'))).toBe('8:00 PM');
+    expect(formatTimeEn(at('18:30'))).toBe('6:30 PM');
+    expect(formatTimeEn(at('12:00'))).toBe('12:00 PM');
+    expect(formatTimeEn(at('00:05'))).toBe('12:05 AM');
   });
 });
 

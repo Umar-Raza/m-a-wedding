@@ -219,7 +219,7 @@ Naya faisla neeche aakhri number ke baad jor dein. Purana faisla badle to us ka 
 
 **Tafseel:**
 - **Hindse angrezi** (20, 2027, 0300-…) Lora font mein, jaisa Pakistan mein `ur-PK` ka default hai. Nastaliq ke hindse aur countdown ki tiles mein Urdu hindse saaf nahi parhe jaate.
-- **Waqt:** Intl "PM" deta hai, is liye apna `formatTimeUr`: "شام 7 بجے", "دوپہر 1 بجے" (`src/lib/time.ts`).
+- **Waqt:** card par English mein, "Dinner: 8:00 PM" (`formatTimeEn`, `src/lib/time.ts`). Pehle Urdu "شام 7 بجے" tha; client ne 2026-12-26 ko English maanga. Countdown ("Countdown", Days/Hours/Minutes/Seconds), "Add to Calendar", "View Location" aur "Contact" bhi English mein. Rabte ke numbers ek line mein, har naam ke neeche number. Scrollbar bareek, sunehri (gold) maroon par.
 - Mehmaan ka naam admin jaisa likhe waisa hi (misal "جناب احمد رضا صاحب"). Card khud "جناب" ya "صاحب" nahi lagata. "و اہلِ خانہ" sirf 1 se zyada afraad par.
 - Naam likhne wali animation dayen se bayen (RTL). Countdown ke hindse `direction: ltr`, warna "05" ulta "50" ban jata hai.
 - Urdu ke beech angrezi lafz (Google, Apple) Bodoni mein aate hain (`--font-urdu` mein fallback).

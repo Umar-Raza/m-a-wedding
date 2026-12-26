@@ -191,9 +191,9 @@ Har section ka sirf ek CTA. Ek hi baat do teen tareeqon se nahi dikhani (DD-10).
 - ~~Walidain~~: محمد نعیم اور اہلِ خانہ.
 
 **Abhi baaqi:**
-1. Har event ka **waqt** aur **map link** (client baad mein dega; abhi config mein PLACEHOLDER waqt hain).
-2. ~~Rabte ke numbers~~: افضال حسین، اظہر حسین، مظہر حسین (2026-12-25). (Footer: "محمد نعیم اور اہلِ خانہ"; WhatsApp message: "آپ کے لیے شادی کا دعوت نامہ" — dono ho gaye, 2026-12-25.)
-3. Pakistani tareeqa "شام 7 بجے" theek hai? (Abhi 4 se 8 baje "شام", 8 ke baad "رات".)
+1. ~~Waqt aur map link~~ (2026-12-26): Mehndi "Dinner: 8:00 PM", Baraat "Departure: 6:00 PM" (ghar se), Walima "Dinner: 8:00 PM"; ghar aur Jannat Farm House ke Google Maps links. Khatam hone ka waqt (23:30) andaza hai, sirf calendar ke liye.
+2. ~~Rabte ke numbers~~: افضال حسین، اظہر حسین (2026-12-26: Mazhar ka number hataya; naam aur number ek line mein). Countdown, "Add to Calendar", "View Location" English mein. (Footer: "محمد نعیم اور اہلِ خانہ"; WhatsApp message: "آپ کے لیے شادی کا دعوت نامہ" — dono ho gaye, 2026-12-25.)
+3. ~~Waqt ka tareeqa~~: English "8:00 PM" (2026-12-26).
 4. Apna domain chahiye (misal `ma-wedding.com`, ~$10-15 saal)? Ya free `*.vercel.app` kaafi hai?
 5. Mehmaan list kaun daalega: client khud (admin panel) ya aap (CSV)?
 6. ~~RSVP~~: nahi chahiye (2026-12-23).

@@ -1,5 +1,5 @@
 import type { WeddingEvent } from '@/config/wedding';
-import { dateParts, eventEnd, eventStart, formatTimeUr, mapLink } from '@/lib/time';
+import { dateParts, eventEnd, eventStart, formatTimeEn, mapLink } from '@/lib/time';
 import { Edge, GeometricPattern } from './patterns';
 import { Countdown } from './Countdown';
 
@@ -39,9 +39,8 @@ export function Events({ events }: { events: WeddingEvent[] }) {
               <p className="text-[1.2rem]">
                 {month} {year}
               </p>
-              <p className="mt-2 text-[1.15rem]">
-                {event.meal && `${event.meal}، `}
-                {formatTimeUr(start)}
+              <p lang="en" className="mt-2 text-[1.1rem]">
+                {event.label}: {formatTimeEn(start)}
               </p>
 
               <hr className="mx-auto my-6 w-24 border-gold" />
@@ -54,7 +53,7 @@ export function Events({ events }: { events: WeddingEvent[] }) {
                   <path d="M12 21.5s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z" />
                   <circle cx="12" cy="9.5" r="2.4" />
                 </svg>
-                لوکیشن دیکھیں
+                <span lang="en">View Location</span>
               </a>
             </div>
           </article>

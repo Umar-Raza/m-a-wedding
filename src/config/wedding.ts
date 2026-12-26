@@ -33,44 +33,48 @@ export const wedding = {
   /**
    * Saare events dono bhaiyon ke saanjhe hain. Har mehmaan ke paas sirf in ki keys hoti hain.
    * date: YYYY-MM-DD, time/endTime: 24 ghante, Pakistan time.
-   * Tareekh aur venue client ne diye (2026-12-25).
-   * PLACEHOLDER: waqt (time/endTime) aur map link abhi baaqi; client baad mein dega.
+   * label: card par waqt se pehle English mein ("Dinner: 8:00 PM", "Departure: 6:00 PM").
+   * Tareekh, venue, waqt aur map link client ne diye (2026-12-25/26).
+   * endTime client ne nahi bataya, andaza hai: sirf calendar aur countdown ke "khatam" ke liye.
    */
   events: [
     {
       key: 'mehndi',
       title: 'مہندی',
+      en: 'Mehndi',
       date: '2027-01-31',
-      time: '19:00', // PLACEHOLDER
-      endTime: '23:00', // PLACEHOLDER
-      meal: 'عشائیہ',
+      time: '20:00',
+      endTime: '23:30',
+      label: 'Dinner',
       venue: 'رہائش گاہ',
       address: 'بدر کالونی، گلی نمبر 3، نزد ثانی چوک',
-      mapUrl: '',
+      mapUrl: 'https://maps.app.goo.gl/3ZQ82pqgHAReKdRJ8',
     },
     {
       key: 'baraat',
       title: 'بارات',
+      en: 'Baraat',
       date: '2027-02-01',
-      time: '19:00', // PLACEHOLDER (baraat ke saath dinner hai, is liye shaam rakhi)
-      endTime: '23:00', // PLACEHOLDER
-      // Baraat ghar se rawana hogi (mehndi wala pata).
-      meal: 'عشائیہ',
-      venue: 'رہائش گاہ سے روانگی',
+      // Baraat ghar (mehndi wala pata) se 6 baje rawana hogi
+      time: '18:00',
+      endTime: '23:30',
+      label: 'Departure',
+      venue: 'رہائش گاہ',
       address: 'بدر کالونی، گلی نمبر 3، نزد ثانی چوک',
-      mapUrl: '',
+      mapUrl: 'https://maps.app.goo.gl/3ZQ82pqgHAReKdRJ8',
     },
     {
       key: 'walima',
       title: 'ولیمہ',
+      en: 'Walima',
       date: '2027-02-02',
-      time: '13:00', // PLACEHOLDER
-      endTime: '16:00', // PLACEHOLDER
-      meal: 'ظہرانہ',
+      time: '20:00',
+      endTime: '23:30',
+      label: 'Dinner',
       venue: 'جنت فارم ہاؤس',
       // Farm house ke card par: "Bari 79 Metro Pul Road Furniture Market Fsd."
       address: 'بڑی اناسی، میٹرو پل روڈ، فرنیچر مارکیٹ، فیصل آباد',
-      mapUrl: '',
+      mapUrl: 'https://maps.app.goo.gl/AsXDbYiwtocJToXz8',
     },
   ],
 
@@ -79,7 +83,6 @@ export const wedding = {
     phones: [
       { name: 'افضال حسین', number: '0305-7373004' },
       { name: 'اظہر حسین', number: '0309-6687249' },
-      { name: 'مظہر حسین', number: '0315-2639800' },
     ],
   },
 

@@ -10,10 +10,10 @@ interface Target {
 }
 
 const units = [
-  { key: 'd', label: 'دن' },
-  { key: 'h', label: 'گھنٹے' },
-  { key: 'm', label: 'منٹ' },
-  { key: 's', label: 'سیکنڈ' },
+  { key: 'd', label: 'Days' },
+  { key: 'h', label: 'Hours' },
+  { key: 'm', label: 'Minutes' },
+  { key: 's', label: 'Seconds' },
 ];
 // Har hindse ke gird chhoti mehrab. Lakeer choti se shuru ho kar ghari ki tarah ghoomti hai.
 const arch = 'M40 2C42 9 46 12.5 52 15C62 19 78 24 78 42V97H2V42C2 24 18 19 28 15C34 12.5 38 9 40 2Z';
@@ -42,7 +42,6 @@ export function Countdown({ targets }: { targets: Target[] }) {
     // Pehla event jo abhi khatam nahi hua. Sab ho chuke hon to aakhri.
     const now = Date.now();
     const next = targets.find((t) => Date.parse(t.end) > now) ?? targets[targets.length - 1];
-    root.querySelector('[data-countdown-title]')!.textContent = next.title;
     const target = Date.parse(next.start);
 
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -181,11 +180,12 @@ export function Countdown({ targets }: { targets: Target[] }) {
 
   return (
     <div ref={rootRef} className="relative mt-14 text-gold-light" data-reveal>
-      <div data-countdown-grid role="timer" aria-label="الٹی گنتی">
-        <p className="text-[1.3rem]">
-          <span data-countdown-title>{targets[0].title}</span> میں باقی وقت
+      <div data-countdown-grid role="timer" aria-label="Countdown">
+        <p lang="en" className="text-[1.4rem] tracking-wide">
+          Countdown
         </p>
-        <div className="mx-auto mt-4 grid max-w-[360px] grid-cols-4 gap-2.5">
+        {/* Labels English mein hain, is liye tarteeb bhi English wali: Days baayein, Seconds daayein */}
+        <div dir="ltr" className="mx-auto mt-4 grid max-w-[360px] grid-cols-4 gap-2.5">
           {units.map((u) => (
             <div key={u.key}>
               <div className="tile" data-unit={u.key}>
@@ -198,7 +198,9 @@ export function Countdown({ targets }: { targets: Target[] }) {
                   <span className="digit" data-digit dangerouslySetInnerHTML={zero} />
                 </div>
               </div>
-              <p className="mt-1 text-[0.95rem]">{u.label}</p>
+              <p lang="en" className="mt-1.5 text-[0.85rem] tracking-wide">
+                {u.label}
+              </p>
             </div>
           ))}
         </div>

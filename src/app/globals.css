@@ -28,6 +28,22 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    /* Bareek sunehri scrollbar, maroon patti par (Chrome, Edge, Firefox) */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gold) var(--color-maroon-deep);
+  }
+
+  /* Safari (Mac) scrollbar-color nahi samajhta, us ke liye yahi rang */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-maroon-deep);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-gold);
+    border-radius: 999px;
   }
 
   body {
