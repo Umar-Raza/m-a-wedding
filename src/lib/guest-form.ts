@@ -18,6 +18,12 @@ export type ParseResult =
   | { ok: false; errors: Partial<Record<GuestField, string>> };
 
 export const FAMILY_MAX = 50;
+/**
+ * "Poori family": ginti nahi, card par "دعوت برائے پوری فیملی". DB mein `family_count = 0`,
+ * taake naya column (aur Neon par migration) na chahiye.
+ */
+export const FULL_FAMILY = 0;
+export const isFullFamily = (familyCount: number) => familyCount === FULL_FAMILY;
 const NAME_MAX = 120;
 const NOTE_MAX = 300;
 
@@ -40,9 +46,11 @@ export function parseGuestForm(form: FormData, withSlug: boolean): ParseResult {
     if (!slugBase) errors.slugBase = 'Link ke liye angrezi mein chhota naam likhein, misal "ahmed".';
   }
 
-  const familyCount = Number(text(form.get('familyCount')));
-  if (!Number.isInteger(familyCount) || familyCount < 1 || familyCount > FAMILY_MAX) {
-    errors.familyCount = `Afraad 1 se ${FAMILY_MAX} tak.`;
+  // "Poori family" chuni ho to ginti nahi dekhte
+  const fullFamily = form.get('fullFamily') != null;
+  const familyCount = fullFamily ? FULL_FAMILY : Number(text(form.get('familyCount')));
+  if (!fullFamily && (!Number.isInteger(familyCount) || familyCount < 1 || familyCount > FAMILY_MAX)) {
+    errors.familyCount = `Afraad 1 se ${FAMILY_MAX} tak, ya "Poori family" chunein.`;
   }
 
   // Sirf config wali keys, aur config ki tarteeb mein
@@ -74,6 +82,7 @@ export interface GuestFormValues {
   name: string;
   slugBase: string;
   familyCount: string;
+  fullFamily: boolean;
   grooms: string[];
   eventKeys: string[];
   phone: string;
@@ -87,6 +96,7 @@ export function formValues(form: FormData): GuestFormValues {
     name: str('name'),
     slugBase: str('slugBase'),
     familyCount: str('familyCount'),
+    fullFamily: form.get('fullFamily') != null,
     grooms: list('grooms'),
     eventKeys: list('eventKeys'),
     phone: str('phone'),

@@ -7,6 +7,7 @@ export const guests = pgTable('guests', {
   name: text('name').notNull(),
   /** "ahmed-482": ek baar banta hai, naam badalne par bhi nahi badalta (DD-04) */
   slug: text('slug').notNull().unique(),
+  /** Kitne afraad. 0 = "poori family" (ginti nahi, card par "دعوت برائے پوری فیملی"), src/lib/guest-form.ts FULL_FAMILY */
   familyCount: integer('family_count').notNull().default(1),
   /** ['mazhar'], ['azhan'] ya dono (DD-13) */
   grooms: text('grooms').array().notNull(),

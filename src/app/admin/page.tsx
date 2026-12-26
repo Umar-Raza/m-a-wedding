@@ -5,6 +5,7 @@ import { AdminHeader } from './_components/AdminHeader';
 import { GuestList, type GuestItem } from './_components/GuestList';
 import { ListSkeleton } from './_components/Skeletons';
 import { eventLabel, groomLabel } from './_components/labels';
+import { isFullFamily } from '@/lib/guest-form';
 
 export default function AdminPage() {
   return (
@@ -34,11 +35,16 @@ async function Guests() {
   }));
 
   // Catering ke liye: har event mein kitne afraad (plan §7)
+  // "Poori family" ki ginti nahi hoti (familyCount 0): woh alag "+ N family" mein
   const people = (keep: (g: GuestItem) => boolean) => guests.filter(keep).reduce((n, g) => n + g.familyCount, 0);
-  const stats: { label: string; value: number; hint?: string }[] = [
+  const families = (keep: (g: GuestItem) => boolean) => guests.filter((g) => keep(g) && isFullFamily(g.familyCount)).length;
+  const stats: { label: string; value: number; families?: number; hint?: string }[] = [
     { label: 'Mehmaan', value: guests.length },
-    { label: 'Afraad', value: people(() => true) },
-    ...eventKeys.map((k) => ({ label: eventLabel(k), value: people((g) => g.eventKeys.includes(k)), hint: 'afraad' })),
+    { label: 'Afraad', value: people(() => true), families: families(() => true) },
+    ...eventKeys.map((k) => {
+      const keep = (g: GuestItem) => g.eventKeys.includes(k);
+      return { label: eventLabel(k), value: people(keep), families: families(keep), hint: 'afraad' };
+    }),
   ];
   const byGroom = groomKeys.map((k) => ({ label: groomLabel(k), value: guests.filter((g) => g.grooms.includes(k)).length }));
 
@@ -51,11 +57,14 @@ async function Guests() {
               {s.label}
               {s.hint && <span className="sr-only"> {s.hint}</span>}
             </p>
-            <p className="text-2xl font-semibold tabular-nums">{s.value}</p>
+            <p className="text-2xl font-semibold tabular-nums">
+              {s.value}
+              {s.families ? <span className="ms-1 text-sm font-normal text-muted-foreground">+ {s.families} family</span> : null}
+            </p>
           </div>
         ))}
         <p className="col-span-full text-xs text-muted-foreground">
-          {byGroom.map((g) => `${g.label}: ${g.value} mehmaan`).join(' · ')} (dono ka mehmaan dono mein gina gaya). Event wale number afraad ke hain.
+          {byGroom.map((g) => `${g.label}: ${g.value} mehmaan`).join(' · ')} (dono ka mehmaan dono mein gina gaya). Event wale number afraad ke hain; &quot;+ family&quot; woh mehmaan jin ki poori family bulayi hai (ginti nahi).
         </p>
       </section>
       <GuestList guests={guests} />

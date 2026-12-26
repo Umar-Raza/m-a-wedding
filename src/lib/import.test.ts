@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseCsv, toCsv, unescapeCell } from './csv';
 import { guestsToCsv, parseGuestCsv, sampleCsv } from './guest-import';
 import { ogImage } from './og';
+import { parseGuestForm } from './guest-form';
 
 describe('csv', () => {
   it('quotes, comma aur nayi line', () => {
@@ -32,10 +33,30 @@ describe('guest csv import', () => {
     const r = parseGuestCsv(sampleCsv());
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect(r.rows.map((x) => x.errors)).toEqual([[], []]);
+    expect(r.rows.map((x) => x.errors)).toEqual([[], [], []]);
     expect(r.rows[0].data).toMatchObject({ familyCount: 4, grooms: ['mazhar'], eventKeys: ['mehndi', 'baraat', 'walima'], phone: '03001234567' });
     expect(r.rows[1].data).toMatchObject({ grooms: ['mazhar', 'azhan'], eventKeys: ['baraat', 'walima'], phone: null });
     expect(r.rows[1].slugBase).toBe('fatima');
+    expect(r.rows[2].data).toMatchObject({ familyCount: 0, grooms: ['azhan'], eventKeys: ['walima'] }); // poori family
+  });
+
+  it('poori family: form aur CSV', () => {
+    const f = new FormData();
+    f.set('name', 'x');
+    f.set('familyCount', 'abc'); // ginti ghalat ho to bhi farq nahi
+    f.set('fullFamily', '1');
+    f.append('grooms', 'mazhar');
+    f.append('eventKeys', 'walima');
+    expect(parseGuestForm(f, false)).toMatchObject({ ok: true, data: { familyCount: 0 } });
+    f.delete('fullFamily');
+    expect(parseGuestForm(f, false)).toMatchObject({ ok: false, errors: { familyCount: expect.stringContaining('Poori family') } });
+
+    const r = parseGuestCsv(header + 'a,a,Full Family,mazhar,all,,\nb,b,پوری فیملی,mazhar,all,,\nc,c,0,mazhar,all,,\n');
+    expect(r.ok && r.rows.map((x) => x.data?.familyCount ?? x.errors.length)).toEqual([0, 0, 1]); // "0" likhna ghalti
+    const csv = guestsToCsv('https://x.app', [{ name: 'a', slug: 'a-123', familyCount: 0, grooms: ['mazhar'], eventKeys: ['walima'], phone: null, note: null, createdAt: new Date() }]);
+    expect(csv).toContain(',full,');
+    const back = parseGuestCsv(csv);
+    expect(back.ok && back.rows[0].data?.familyCount).toBe(0);
   });
 
   it('dulhe aur events ke kai tareeqe', () => {

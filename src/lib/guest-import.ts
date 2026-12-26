@@ -1,6 +1,6 @@
 import { groomKeys, wedding, type EventKey, type GroomKey } from '@/config/wedding';
 import { parseCsv, toCsv, unescapeCell } from './csv';
-import { parseGuestForm, type GuestInput } from './guest-form';
+import { isFullFamily, parseGuestForm, type GuestInput } from './guest-form';
 import { guestUrl } from './whatsapp';
 import { isGuestSlug, SLUG_DIGITS } from './slug';
 
@@ -75,6 +75,9 @@ function pick<K extends string>(value: string, table: Record<string, K[]>): { ke
   return { keys, unknown };
 }
 
+/** "Poori family" ke liye family column mein ye bhi chalta hai */
+const FULL_FAMILY_WORDS = new Set(['full', 'full family', 'family', 'poori', 'poori family', 'puri family', 'all', 'پوری', 'پوری فیملی', 'اہلِ خانہ', 'اہل خانہ']);
+
 /** Excel "03001234567" ko number samajh kar shuru ka 0 kha jata hai: "3001234567" */
 function fixPhone(raw: string): string {
   const digits = raw.replace(/\D/g, '');
@@ -135,7 +138,9 @@ export function parseGuestCsv(text: string): ParsedImport {
     form.set('name', get('name'));
     // Backup wale mehmaan ka link pehle se hai; link_name sirf jaanch ke liye uske slug se
     form.set('slugBase', slug ? slug.slice(0, -(SLUG_DIGITS + 1)) : get('link_name'));
-    form.set('familyCount', get('family') || '1');
+    const family = get('family');
+    if (FULL_FAMILY_WORDS.has(family.toLowerCase().replace(/\s+/g, ' '))) form.set('fullFamily', '1');
+    else form.set('familyCount', family || '1');
     grooms.keys.forEach((k) => form.append('grooms', k));
     events.keys.forEach((k) => form.append('eventKeys', k));
     form.set('phone', fixPhone(get('phone')));
@@ -172,7 +177,7 @@ export function guestsToCsv(
     ...guests.map((g) => [
       g.name,
       g.slug.slice(0, -(SLUG_DIGITS + 1)),
-      g.familyCount,
+      isFullFamily(g.familyCount) ? 'full' : g.familyCount,
       g.grooms.map(groomName).join(', '),
       g.eventKeys.map(eventName).join(', '),
       g.phone,
@@ -190,5 +195,6 @@ export function sampleCsv(): string {
     ['name', 'link_name', 'family', 'groom', 'events', 'phone', 'note'],
     ['جناب احمد رضا صاحب', 'ahmed-raza', 4, 'mazhar', 'all', '0300 1234567', 'chacha'],
     ['محترمہ فاطمہ بی بی', 'fatima', 2, 'both', 'baraat, walima', '', ''],
+    ['جناب بلال صاحب', 'bilal', 'full', 'azhar', 'walima', '', 'poori family'],
   ]);
 }

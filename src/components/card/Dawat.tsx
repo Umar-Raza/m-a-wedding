@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { wedding } from '@/config/wedding';
+import { isFullFamily } from '@/lib/guest-form';
 import type { Guest } from '@/lib/guests';
 import { Divider, Edge } from './patterns';
 
@@ -10,7 +11,8 @@ import { Divider, Edge } from './patterns';
 export function Dawat({ guest, grooms }: { guest: Guest; grooms: { name: string }[] }) {
   const { host, invite } = wedding;
   const many = grooms.length > 1;
-  const family = guest.familyCount > 1;
+  const full = isFullFamily(guest.familyCount);
+  const family = full || guest.familyCount > 1;
 
   return (
     <section id="dawat" className="relative px-6 pt-20 pb-20 text-center">
@@ -23,7 +25,7 @@ export function Dawat({ guest, grooms }: { guest: Guest; grooms: { name: string 
           {family && <span className="text-[0.8em] text-ink/80"> و اہلِ خانہ</span>}
         </p>
         <p className="mx-auto mt-4 w-fit rounded-full border border-gold px-5 pt-1 pb-0.5 text-[1.05rem] leading-loose">
-          دعوت برائے {guest.familyCount} {family ? 'افراد' : 'فرد'}
+          {full ? 'دعوت برائے پوری فیملی' : `دعوت برائے ${guest.familyCount} ${family ? 'افراد' : 'فرد'}`}
         </p>
       </div>
 

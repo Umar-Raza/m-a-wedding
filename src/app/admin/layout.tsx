@@ -13,7 +13,8 @@ export default function AdminLayout({ children }: LayoutProps<'/admin'>) {
   return (
     <div lang="en" dir="ltr" className="admin min-h-dvh font-sans font-normal">
       {children}
-      <Toaster position="top-center" />
+      {/* Sonner khud <html dir="rtl"> parhta hai; admin angrezi hai is liye ltr */}
+      <Toaster position="top-center" dir="ltr" />
     </div>
   );
 }

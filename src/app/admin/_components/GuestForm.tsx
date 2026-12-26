@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import type { GuestFormState } from '../actions';
-import { FAMILY_MAX, type GuestFormValues } from '@/lib/guest-form';
+import { FAMILY_MAX, isFullFamily, type GuestFormValues } from '@/lib/guest-form';
 import { cleanSlugBase, SLUG_BASE_MAX, SLUG_DIGITS } from '@/lib/slug';
 import { eventOptions, groomOptions } from './labels';
 import { CopyLinkButton, WhatsAppButton } from './ShareButtons';
@@ -38,7 +38,9 @@ export function GuestForm({ action, defaults = blank, slug }: { action: Action; 
 const toValues = (d: GuestDefaults): GuestFormValues => ({
   name: d.name,
   slugBase: '',
-  familyCount: String(d.familyCount),
+  // Poori family (0) ho to ginti ka khana khaali; checkbox hatane par admin likh de
+  familyCount: isFullFamily(d.familyCount) ? '' : String(d.familyCount),
+  fullFamily: isFullFamily(d.familyCount),
   grooms: d.grooms,
   eventKeys: d.eventKeys,
   phone: d.phone ?? '',
@@ -93,20 +95,7 @@ function GuestFormInner({ action, defaults, slug, onAnother }: { action: Action;
         <SlugField initial={v.slugBase} error={errors.slugBase} />
       )}
 
-      <Field id="familyCount" label="Kitne afraad" error={errors.familyCount}>
-        <Input
-          id="familyCount"
-          name="familyCount"
-          type="number"
-          inputMode="numeric"
-          min={1}
-          max={FAMILY_MAX}
-          defaultValue={v.familyCount}
-          required
-          className="h-10 w-28"
-          {...invalid('familyCount', errors.familyCount)}
-        />
-      </Field>
+      <FamilyField count={v.familyCount} full={v.fullFamily} error={errors.familyCount} />
 
       <CheckGroup
         name="grooms"
@@ -146,6 +135,36 @@ function GuestFormInner({ action, defaults, slug, onAnother }: { action: Action;
         </Button>
       </div>
     </form>
+  );
+}
+
+/** Ginti, ya "Poori family" (card par "دعوت برائے پوری فیملی", ginti nahi) */
+function FamilyField({ count, full, error }: { count: string; full: boolean; error?: string }) {
+  const [isFull, setFull] = useState(full);
+  return (
+    <Field id="familyCount" label="Kitne afraad" error={error}>
+      <div className="flex flex-wrap items-center gap-2">
+        <Input
+          id="familyCount"
+          name="familyCount"
+          type="number"
+          inputMode="numeric"
+          min={1}
+          max={FAMILY_MAX}
+          defaultValue={count}
+          // Band khana form ke saath nahi jata; server bhi poori family par ginti nahi dekhta
+          disabled={isFull}
+          required={!isFull}
+          aria-label="Kitne afraad"
+          className="h-10 w-28"
+          {...invalid('familyCount', error)}
+        />
+        <Label className="flex h-10 cursor-pointer items-center gap-2 rounded-lg border bg-card px-3 font-normal has-data-checked:border-primary has-data-checked:bg-primary/5">
+          <Checkbox name="fullFamily" value="1" defaultChecked={full} onCheckedChange={(c) => setFull(c === true)} />
+          Poori family
+        </Label>
+      </div>
+    </Field>
   );
 }
 

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
+import { FULL_FAMILY } from '@/lib/guest-form';
 import { IMPORT_MAX_ROWS, sampleCsv } from '@/lib/guest-import';
 import { importGuests, previewImport, type ImportPreview, type ImportResult } from '../actions';
 import { eventLabel, groomLabel } from './labels';
@@ -144,7 +145,7 @@ function PreviewItem({ row: r, withDuplicates }: { row: Row; withDuplicates: boo
         </ul>
       ) : (
         <p className="mt-1 text-muted-foreground">
-          {r.familyCount} afraad · {r.grooms.map(groomLabel).join(' & ')} · {r.eventKeys.map(eventLabel).join(', ')}
+          {r.familyCount === FULL_FAMILY ? 'Poori family' : `${r.familyCount} afraad`} · {r.grooms.map(groomLabel).join(' & ')} · {r.eventKeys.map(eventLabel).join(', ')}
           {r.phone && <> · <span dir="ltr">{r.phone}</span></>}
         </p>
       )}
@@ -174,7 +175,7 @@ function Help() {
             <code>link_name</code>: link ke liye angrezi mein chhota naam, misal <code>ahmed-raza</code>
           </li>
           <li>
-            <code>family</code>: kitne afraad (khaali ho to 1)
+            <code>family</code>: kitne afraad (khaali ho to 1), ya poori family ke liye <code>full</code>
           </li>
           <li>
             <code>groom</code>: <code>mazhar</code>, <code>azhar</code> ya <code>both</code>

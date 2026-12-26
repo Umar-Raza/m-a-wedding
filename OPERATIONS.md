@@ -68,6 +68,7 @@ name,link_name,family,groom,events,phone,note
 محترمہ فاطمہ بی بی,fatima,2,both,"baraat, walima",,
 ```
 
+- `family`: ginti, ya poori family ke liye `full` (card par "دعوت برائے پوری فیملی"; list ke totals mein alag "+ N family").
 - `groom`: `mazhar`, `azhar` ya `both`. `events`: `mehndi`, `baraat`, `walima` (comma, space ya `|` se alag) ya `all`. Urdu (مہندی، ولیمہ) bhi chalta hai.
 - Excel mein **"CSV UTF-8"** se save karein, warna Urdu naam kharab hote hain (import page khud bata deta hai). `;` wali CSV bhi chalti hai.
 - File chunte hi preview: ghalat rows laal (chhor di jati hain), jo naam pehle se list mein hain un par nishan (checkbox se phir bhi bana sakte hain). Save par server file dobara jaanchta hai.

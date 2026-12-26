@@ -18,6 +18,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { isFullFamily } from '@/lib/guest-form';
 import { deleteGuest } from '../actions';
 import { eventLabel, groomLabel } from './labels';
 import { CopyLinkButton, WhatsAppButton } from './ShareButtons';
@@ -95,7 +96,7 @@ function GuestRow({ guest: g }: { guest: GuestItem }) {
             </a>
             <span aria-hidden>·</span>
             <span>
-              {g.familyCount} {g.familyCount === 1 ? 'fard' : 'afraad'}
+              {isFullFamily(g.familyCount) ? 'Poori family' : `${g.familyCount} ${g.familyCount === 1 ? 'fard' : 'afraad'}`}
             </span>
             {g.phone && (
               <>
